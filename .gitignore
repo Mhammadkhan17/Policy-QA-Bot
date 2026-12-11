@@ -1,0 +1,23 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.env
+node_modules/
+.next/
+.vercel/
+tsconfig.tsbuildinfo
+
+# Tooling / agent artifacts (not project code)
+.agents/
+.opencode/
+.impeccable/
+opencode.jsonc
+skills-lock.json
+
+# Historical plans and scratch docs
+rough-plan/
+philosophy-docs/
+DESIGN.md
+PRODUCT.md

@@ -1,0 +1,76 @@
+- doc_id: remote-work-v1
+  family_id: remote-work
+  title: Remote Work Policy
+  version: 1
+  effective_date: 2022-06-01
+  department: HR
+
+- doc_id: remote-work-v2
+  family_id: remote-work
+  title: Remote Work Policy
+  version: 2
+  effective_date: 2024-03-01
+  department: HR
+
+- doc_id: annual-leave
+  family_id: annual-leave
+  title: Annual Leave Policy
+  version: 1
+  effective_date: 2023-01-01
+  department: HR
+
+- doc_id: sick-leave
+  family_id: sick-leave
+  title: Sick Leave Policy
+  version: 1
+  effective_date: 2023-01-01
+  department: HR
+
+- doc_id: parental-leave
+  family_id: parental-leave
+  title: Parental Leave Policy
+  version: 1
+  effective_date: 2023-07-01
+  department: HR
+
+- doc_id: expenses
+  family_id: expenses
+  title: Expense Reimbursement Policy
+  version: 1
+  effective_date: 2024-08-01
+  department: Finance
+
+- doc_id: travel
+  family_id: travel
+  title: Travel Policy
+  version: 1
+  effective_date: 2023-09-01
+  department: Finance
+
+- doc_id: code-of-conduct
+  family_id: code-of-conduct
+  title: Code of Conduct
+  version: 1
+  effective_date: 2022-09-01
+  department: Legal
+
+- doc_id: infosec
+  family_id: infosec
+  title: Information Security Policy
+  version: 1
+  effective_date: 2024-06-01
+  department: IT
+
+- doc_id: onboarding
+  family_id: onboarding
+  title: Onboarding Policy
+  version: 1
+  effective_date: 2023-03-01
+  department: People Operations
+
+- doc_id: equipment
+  family_id: equipment
+  title: Equipment Policy
+  version: 1
+  effective_date: 2024-01-15
+  department: IT

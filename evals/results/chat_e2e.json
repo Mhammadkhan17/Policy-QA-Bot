@@ -1,0 +1,158 @@
+{
+  "generated_at": "2026-11-25T13:23:31+00:00",
+  "mode": "chat-e2e",
+  "metrics": {
+    "n_items": 5,
+    "status_accuracy": 0.8,
+    "status_match": 4,
+    "by_expected_status": {
+      "answered": {
+        "n": 5,
+        "correct": 4,
+        "accuracy": 0.8
+      }
+    },
+    "refusal_precision": null,
+    "refusal_recall": null,
+    "refusal_tp": 0,
+    "refusal_fp": 0,
+    "refusal_fn": 0,
+    "citation_precision": 0.8,
+    "citation_required_hit": 1.0,
+    "n_citation_scored": 5,
+    "faithfulness_rate": null,
+    "n_faithfulness_scored": 0,
+    "n_errors": 0
+  },
+  "items": [
+    {
+      "id": "a01",
+      "type": "answerable",
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "Annual leave accrues at twenty days per year for full-time employees, credited at 1.67 days per completed month of service.",
+      "citations": [
+        {
+          "chunk_id": "annual-leave#000",
+          "doc_title": "Annual Leave Policy",
+          "version": 1,
+          "effective_date": "2023-01-01",
+          "section": "1. Accrual",
+          "page": null,
+          "doc_id": "annual-leave"
+        }
+      ],
+      "clarify_question": null,
+      "error": null,
+      "citation_score": {
+        "precision": 1.0,
+        "required_hit": 1.0,
+        "required": 1,
+        "emitted": 1,
+        "matched": 1
+      },
+      "faithfulness": null
+    },
+    {
+      "id": "a02",
+      "type": "answerable",
+      "expected_status": "answered",
+      "status": "clarify",
+      "answer": null,
+      "citations": [],
+      "clarify_question": "Which policy did you mean — Annual Leave Policy, Sick Leave Policy, or Parental Leave Policy?",
+      "error": null,
+      "citation_score": {
+        "precision": 0.0,
+        "required": 1,
+        "emitted": 0,
+        "matched": 0
+      },
+      "faithfulness": null
+    },
+    {
+      "id": "a03",
+      "type": "answerable",
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "Up to five unused days carry over into the following calendar year. Days beyond the five-day limit expire at the end of January.",
+      "citations": [
+        {
+          "chunk_id": "annual-leave#001",
+          "doc_title": "Annual Leave Policy",
+          "version": 1,
+          "effective_date": "2023-01-01",
+          "section": "3. Carryover and expiry",
+          "page": null,
+          "doc_id": "annual-leave"
+        }
+      ],
+      "clarify_question": null,
+      "error": null,
+      "citation_score": {
+        "precision": 1.0,
+        "required_hit": 1.0,
+        "required": 1,
+        "emitted": 1,
+        "matched": 1
+      },
+      "faithfulness": null
+    },
+    {
+      "id": "a04",
+      "type": "answerable",
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "Sick leave accrues at a rate of one day per month of service (twelve days per year) and is available from the first day of employment.",
+      "citations": [
+        {
+          "chunk_id": "sick-leave#000",
+          "doc_title": "Sick Leave Policy",
+          "version": 1,
+          "effective_date": "2023-01-01",
+          "section": "1. Accrual",
+          "page": null,
+          "doc_id": "sick-leave"
+        }
+      ],
+      "clarify_question": null,
+      "error": null,
+      "citation_score": {
+        "precision": 1.0,
+        "required_hit": 1.0,
+        "required": 1,
+        "emitted": 1,
+        "matched": 1
+      },
+      "faithfulness": null
+    },
+    {
+      "id": "a05",
+      "type": "answerable",
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "A doctor's note or other medical documentation is required only when the absence exceeds three consecutive working days, or when People Operations requests documentation for a pattern of absences.",
+      "citations": [
+        {
+          "chunk_id": "sick-leave#001",
+          "doc_title": "Sick Leave Policy",
+          "version": 1,
+          "effective_date": "2023-01-01",
+          "section": "3. Evidence requirements",
+          "page": null,
+          "doc_id": "sick-leave"
+        }
+      ],
+      "clarify_question": null,
+      "error": null,
+      "citation_score": {
+        "precision": 1.0,
+        "required_hit": 1.0,
+        "required": 1,
+        "emitted": 1,
+        "matched": 1
+      },
+      "faithfulness": null
+    }
+  ]
+}

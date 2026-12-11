@@ -1,0 +1,1908 @@
+{
+  "generated_at": "2026-11-25T13:23:10+00:00",
+  "mode": "no-llm",
+  "metrics": {
+    "k": 5,
+    "n_items": 50,
+    "n_scored": 35,
+    "recall_at_k": 0.9904761904761904,
+    "section_hit_at_k": 0.3380952380952381,
+    "strict_all_docs_at_k": 0.9714285714285714,
+    "top1_by_expected_status": {
+      "answered": {
+        "n": 35,
+        "mean_top1": 0.7206980788571429,
+        "min_top1": 0.6147125,
+        "max_top1": 0.8195794
+      },
+      "refused": {
+        "n": 9,
+        "mean_top1": 0.6204747855555556,
+        "min_top1": 0.5435849,
+        "max_top1": 0.7155088
+      },
+      "clarify": {
+        "n": 5,
+        "mean_top1": 0.664975912,
+        "min_top1": 0.6156459,
+        "max_top1": 0.7138057
+      }
+    }
+  },
+  "items": [
+    {
+      "id": "a01",
+      "type": "answerable",
+      "expected_status": "answered",
+      "as_of": null,
+      "top1_score": 0.03278688524590164,
+      "dense_top1_score": 0.7679318,
+      "hits": [
+        {
+          "doc_id": "annual-leave",
+          "section": "1. Accrual",
+          "score": 0.03278688524590164
+        },
+        {
+          "doc_id": "annual-leave",
+          "section": "3. Carryover and expiry",
+          "score": 0.03225806451612903
+        },
+        {
+          "doc_id": "parental-leave",
+          "section": "1. Eligibility",
+          "score": 0.03149801587301587
+        },
+        {
+          "doc_id": "sick-leave",
+          "section": "1. Accrual",
+          "score": 0.03149801587301587
+        },
+        {
+          "doc_id": "parental-leave",
+          "section": "4. Notification",
+          "score": 0.030536130536130537
+        }
+      ],
+      "doc_recall": 1.0,
+      "section_recall": 1.0,
+      "all_required_in_topk": true
+    },
+    {
+      "id": "a02",
+      "type": "answerable",
+      "expected_status": "answered",
+      "as_of": null,
+      "top1_score": 0.032266458495966696,
+      "dense_top1_score": 0.68852055,
+      "hits": [
+        {
+          "doc_id": "annual-leave",
+          "section": "1. Accrual",
+          "score": 0.032266458495966696
+        },
+        {
+          "doc_id": "sick-leave",
+          "section": "3. Evidence requirements",
+          "score": 0.03225806451612903
+        },
+        {
+          "doc_id": "annual-leave",
+          "section": "3. Carryover and expiry",
+          "score": 0.032018442622950824
+        },
+        {
+          "doc_id": "travel",
+          "section": "1. Scope",
+          "score": 0.03057889822595705
+        },
+        {
+          "doc_id": "remote-work-v2",
+          "section": "4. Core hours",
+          "score": 0.03007688828584351
+        }
+      ],
+      "doc_recall": 1.0,
+      "section_recall": 0.0,
+      "all_required_in_topk": true
+    },
+    {
+      "id": "a03",
+      "type": "answerable",
+      "expected_status": "answered",
+      "as_of": null,
+      "top1_score": 0.03278688524590164,
+      "dense_top1_score": 0.7769986,
+      "hits": [
+        {
+          "doc_id": "annual-leave",
+          "section": "3. Carryover and expiry",
+          "score": 0.03278688524590164
+        },
+        {
+          "doc_id": "annual-leave",
+          "section": "1. Accrual",
+          "score": 0.03200204813108039
+        },
+        {
+          "doc_id": "sick-leave",
+          "section": "3. Evidence requirements",
+          "score": 0.03200204813108039
+        },
+        {
+          "doc_id": "sick-leave",
+          "section": "1. Accrual",
+          "score": 0.030776515151515152
+        },
+        {
+          "doc_id": "parental-leave",
+          "section": "4. Notification",
+          "score": 0.03076923076923077
+        }
+      ],
+      "doc_recall": 1.0,
+      "section_recall": 1.0,
+      "all_required_in_topk": true
+    },
+    {
+      "id": "a04",
+      "type": "answerable",
+      "expected_status": "answered",
+      "as_of": null,
+      "top1_score": 0.03252247488101534,
+      "dense_top1_score": 0.7661117,
+      "hits": [
+        {
+          "doc_id": "sick-leave",
+          "section": "1. Accrual",
+          "score": 0.03252247488101534
+        },
+        {
+          "doc_id": "annual-leave",
+          "section": "1. Accrual",
+          "score": 0.032266458495966696
+        },
+        {
+          "doc_id": "sick-leave",
+          "section": "3. Evidence requirements",
+          "score": 0.031754032258064516
+        },
+        {
+          "doc_id": "parental-leave",
+          "section": "1. Eligibility",
+          "score": 0.03125763125763126
+        },
+        {
+          "doc_id": "annual-leave",
+          "section": "3. Carryover and expiry",
+          "score": 0.030776515151515152
+        }
+      ],
+      "doc_recall": 1.0,
+      "section_recall": 1.0,
+      "all_required_in_topk": true
+    },
+    {
+      "id": "a05",
+      "type": "answerable",
+      "expected_status": "answered",
+      "as_of": null,
+      "top1_score": 0.03278688524590164,
+      "dense_top1_score": 0.786897,
+      "hits": [
+        {
+          "doc_id": "sick-leave",
+          "section": "3. Evidence requirements",
+          "score": 0.03278688524590164
+        },
+        {
+          "doc_id": "sick-leave",
+          "section": "1. Accrual",
+          "score": 0.03225806451612903
+        },
+        {
+          "doc_id": "annual-leave",
+          "section": "3. Carryover and expiry",
+          "score": 0.03149801587301587
+        },
+        {
+          "doc_id": "parental-leave",
+          "section": "4. Notification",
+          "score": 0.03125763125763126
+        },
+        {
+          "doc_id": "parental-leave",
+          "section": "1. Eligibility",
+          "score": 0.030536130536130537
+        }
+      ],
+      "doc_recall": 1.0,
+      "section_recall": 1.0,
+      "all_required_in_topk": true
+    },
+    {
+      "id": "a06",
+      "type": "answerable",
+      "expected_status": "answered",
+      "as_of": null,
+      "top1_score": 0.03278688524590164,
+      "dense_top1_score": 0.75342745,
+      "hits": [
+        {
+          "doc_id": "parental-leave",
+          "section": "1. Eligibility",
+          "score": 0.03278688524590164
+        },
+        {
+          "doc_id": "parental-leave",
+          "section": "4. Notification",
+          "score": 0.03200204813108039
+        },
+        {
+          "doc_id": "annual-leave",
+          "section": "3. Carryover and expiry",
+          "score": 0.0315136476426799
+        },
+        {
+          "doc_id": "annual-leave",
+          "section": "1. Accrual",
+          "score": 0.03149801587301587
+        },
+        {
+          "doc_id": "sick-leave",
+          "section": "1. Accrual",
+          "score": 0.030776515151515152
+        }
+      ],
+      "doc_recall": 1.0,
+      "section_recall": 0.0,
+      "all_required_in_topk": true
+    },
+    {
+      "id": "a07",
+      "type": "answerable",
+      "expected_status": "answered",
+      "as_of": null,
+      "top1_score": 0.03278688524590164,
+      "dense_top1_score": 0.759679,
+      "hits": [
+        {
+          "doc_id": "parental-leave",
+          "section": "4. Notification",
+          "score": 0.03278688524590164
+        },
+        {
+          "doc_id": "annual-leave",
+          "section": "1. Accrual",
+          "score": 0.03200204813108039
+        },
+        {
+          "doc_id": "parental-leave",
+          "section": "1. Eligibility",
+          "score": 0.031754032258064516
+        },
+        {
+          "doc_id": "annual-leave",
+          "section": "3. Carryover and expiry",
+          "score": 0.03149801587301587
+        },
+        {
+          "doc_id": "sick-leave",
+          "section": "3. Evidence requirements",
+          "score": 0.03076923076923077
+        }
+      ],
+      "doc_recall": 1.0,
+      "section_recall": 1.0,
+      "all_required_in_topk": true
+    },
+    {
+      "id": "a08",
+      "type": "answerable",
+      "expected_status": "answered",
+      "as_of": null,
+      "top1_score": 0.03278688524590164,
+      "dense_top1_score": 0.65729797,
+      "hits": [
+        {
+          "doc_id": "equipment",
+          "section": "1. Standard equipment",
+          "score": 0.03278688524590164
+        },
+        {
+          "doc_id": "remote-work-v2",
+          "section": "4. Core hours",
+          "score": 0.03225806451612903
+        },
+        {
+          "doc_id": "remote-work-v2",
+          "section": "1. Purpose",
+          "score": 0.03125763125763126
+        },
+        {
+          "doc_id": "expenses",
+          "section": "Article 7 — Non-reimbursable expenses",
+          "score": 0.029910714285714284
+        },
+        {
+          "doc_id": "onboarding",
+          "section": "1. Before day one",
+          "score": 0.02964426877470356
+        }
+      ],
+      "doc_recall": 1.0,
+      "section_recall": 0.0,
+      "all_required_in_topk": true
+    },
+    {
+      "id": "a09",
+      "type": "answerable",
+      "expected_status": "answered",
+      "as_of": null,
+      "top1_score": 0.03278688524590164,
+      "dense_top1_score": 0.71185887,
+      "hits": [
+        {
+          "doc_id": "equipment",
+          "section": "1. Standard equipment",
+          "score": 0.03278688524590164
+        },
+        {
+          "doc_id": "travel",
+          "section": "1. Scope",
+          "score": 0.030536130536130537
+        },
+        {
+          "doc_id": "expenses",
+          "section": "Article 4 — Meals",
+          "score": 0.029877369007803793
+        },
+        {
+          "doc_id": "annual-leave",
+          "section": "3. Carryover and expiry",
+          "score": 0.029631255487269532
+        },
+        {
+          "doc_id": "equipment",
+          "section": "4. Software and licenses",
+          "score": 0.016129032258064516
+        }
+      ],
+      "doc_recall": 1.0,
+      "section_recall": 0.0,
+      "all_required_in_topk": true
+    },
+    {
+      "id": "a10",
+      "type": "answerable",
+      "expected_status": "answered",
+      "as_of": null,
+      "top1_score": 0.03278688524590164,
+      "dense_top1_score": 0.71644187,
+      "hits": [
+        {
+          "doc_id": "equipment",
+          "section": "4. Software and licenses",
+          "score": 0.03278688524590164
+        },
+        {
+          "doc_id": "equipment",
+          "section": "1. Standard equipment",
+          "score": 0.03200204813108039
+        },
+        {
+          "doc_id": "infosec",
+          "section": "6. Phishing and social engineering",
+          "score": 0.03200204813108039
+        },
+        {
+          "doc_id": "infosec",
+          "section": "3. Accounts and access",
+          "score": 0.03125
+        },
+        {
+          "doc_id": "infosec",
+          "section": "1. Scope and principles",
+          "score": 0.030536130536130537
+        }
+      ],
+      "doc_recall": 1.0,
+      "section_recall": 0.0,
+      "all_required_in_topk": true
+    },
+    {
+      "id": "a11",
+      "type": "answerable",
+      "expected_status": "answered",
+      "as_of": null,
+      "top1_score": 0.03278688524590164,
+      "dense_top1_score": 0.6849077,
+      "hits": [
+        {
+          "doc_id": "travel",
+          "section": "1. Scope",
+          "score": 0.03278688524590164
+        },
+        {
+          "doc_id": "travel",
+          "section": "7. International travel",
+          "score": 0.03225806451612903
+        },
+        {
+          "doc_id": "travel",
+          "section": "4. Lodging",
+          "score": 0.031746031746031744
+        },
+        {
+          "doc_id": "annual-leave",
+          "section": "1. Accrual",
+          "score": 0.030536130536130537
+        },
+        {
+          "doc_id": "expenses",
+          "section": "Article 1 — Scope",
+          "score": 0.030536130536130537
+        }
+      ],
+      "doc_recall": 1.0,
+      "section_recall": 0.0,
+      "all_required_in_topk": true
+    },
+    {
+      "id": "a12",
+      "type": "answerable",
+      "expected_status": "answered",
+      "as_of": null,
+      "top1_score": 0.03278688524590164,
+      "dense_top1_score": 0.6147125,
+      "hits": [
+        {
+          "doc_id": "travel",
+          "section": "1. Scope",
+          "score": 0.03278688524590164
+        },
+        {
+          "doc_id": "travel",
+          "section": "4. Lodging",
+          "score": 0.030798389007344232
+        },
+        {
+          "doc_id": "travel",
+          "section": "7. International travel",
+          "score": 0.030621785881252923
+        },
+        {
+          "doc_id": "expenses",
+          "section": "Article 4 — Meals",
+          "score": 0.029910714285714284
+        },
+        {
+          "doc_id": "equipment",
+          "section": "1. Standard equipment",
+          "score": 0.02967032967032967
+        }
+      ],
+      "doc_recall": 1.0,
+      "section_recall": 0.0,
+      "all_required_in_topk": true
+    },
+    {
+      "id": "a13",
+      "type": "answerable",
+      "expected_status": "answered",
+      "as_of": null,
+      "top1_score": 0.03278688524590164,
+      "dense_top1_score": 0.6855987,
+      "hits": [
+        {
+          "doc_id": "infosec",
+          "section": "6. Phishing and social engineering",
+          "score": 0.03278688524590164
+        },
+        {
+          "doc_id": "infosec",
+          "section": "3. Accounts and access",
+          "score": 0.03200204813108039
+        },
+        {
+          "doc_id": "equipment",
+          "section": "4. Software and licenses",
+          "score": 0.03125763125763126
+        },
+        {
+          "doc_id": "code-of-conduct",
+          "section": "4. Gifts and hospitality",
+          "score": 0.03125
+        },
+        {
+          "doc_id": "infosec",
+          "section": "1. Scope and principles",
+          "score": 0.030621785881252923
+        }
+      ],
+      "doc_recall": 1.0,
+      "section_recall": 0.0,
+      "all_required_in_topk": true
+    },
+    {
+      "id": "a14",
+      "type": "answerable",
+      "expected_status": "answered",
+      "as_of": null,
+      "top1_score": 0.03278688524590164,
+      "dense_top1_score": 0.68719864,
+      "hits": [
+        {
+          "doc_id": "onboarding",
+          "section": "1. Before day one",
+          "score": 0.03278688524590164
+        },
+        {
+          "doc_id": "onboarding",
+          "section": "4. The buddy program",
+          "score": 0.03225806451612903
+        },
+        {
+          "doc_id": "remote-work-v2",
+          "section": "1. Purpose",
+          "score": 0.03149801587301587
+        },
+        {
+          "doc_id": "equipment",
+          "section": "1. Standard equipment",
+          "score": 0.03057889822595705
+        },
+        {
+          "doc_id": "annual-leave",
+          "section": "1. Accrual",
+          "score": 0.029418126757516764
+        }
+      ],
+      "doc_recall": 1.0,
+      "section_recall": 0.0,
+      "all_required_in_topk": true
+    },
+    {
+      "id": "a15",
+      "type": "answerable",
+      "expected_status": "answered",
+      "as_of": null,
+      "top1_score": 0.03278688524590164,
+      "dense_top1_score": 0.8195794,
+      "hits": [
+        {
+          "doc_id": "onboarding",
+          "section": "4. The buddy program",
+          "score": 0.03278688524590164
+        },
+        {
+          "doc_id": "onboarding",
+          "section": "1. Before day one",
+          "score": 0.03225806451612903
+        },
+        {
+          "doc_id": "remote-work-v2",
+          "section": "1. Purpose",
+          "score": 0.031746031746031744
+        },
+        {
+          "doc_id": "equipment",
+          "section": "1. Standard equipment",
+          "score": 0.031009615384615385
+        },
+        {
+          "doc_id": "annual-leave",
+          "section": "1. Accrual",
+          "score": 0.029857397504456328
+        }
+      ],
+      "doc_recall": 1.0,
+      "section_recall": 1.0,
+      "all_required_in_topk": true
+    },
+    {
+      "id": "e01",
+      "type": "exact-reference",
+      "expected_status": "answered",
+      "as_of": null,
+      "top1_score": 0.03278688524590164,
+      "dense_top1_score": 0.814991,
+      "hits": [
+        {
+          "doc_id": "expenses",
+          "section": "Article 4 — Meals",
+          "score": 0.03278688524590164
+        },
+        {
+          "doc_id": "expenses",
+          "section": "Article 7 — Non-reimbursable expenses",
+          "score": 0.031754032258064516
+        },
+        {
+          "doc_id": "travel",
+          "section": "4. Lodging",
+          "score": 0.031754032258064516
+        },
+        {
+          "doc_id": "expenses",
+          "section": "Article 1 — Scope",
+          "score": 0.031746031746031744
+        },
+        {
+          "doc_id": "travel",
+          "section": "7. International travel",
+          "score": 0.030309988518943745
+        }
+      ],
+      "doc_recall": 1.0,
+      "section_recall": 0.0,
+      "all_required_in_topk": true
+    },
+    {
+      "id": "e02",
+      "type": "exact-reference",
+      "expected_status": "answered",
+      "as_of": null,
+      "top1_score": 0.03278688524590164,
+      "dense_top1_score": 0.71243393,
+      "hits": [
+        {
+          "doc_id": "expenses",
+          "section": "Article 4 — Meals",
+          "score": 0.03278688524590164
+        },
+        {
+          "doc_id": "travel",
+          "section": "4. Lodging",
+          "score": 0.03200204813108039
+        },
+        {
+          "doc_id": "code-of-conduct",
+          "section": "4. Gifts and hospitality",
+          "score": 0.0315136476426799
+        },
+        {
+          "doc_id": "expenses",
+          "section": "Article 7 — Non-reimbursable expenses",
+          "score": 0.03149801587301587
+        },
+        {
+          "doc_id": "expenses",
+          "section": "Article 1 — Scope",
+          "score": 0.031009615384615385
+        }
+      ],
+      "doc_recall": 1.0,
+      "section_recall": 1.0,
+      "all_required_in_topk": true
+    },
+    {
+      "id": "e03",
+      "type": "exact-reference",
+      "expected_status": "answered",
+      "as_of": null,
+      "top1_score": 0.03278688524590164,
+      "dense_top1_score": 0.6761581,
+      "hits": [
+        {
+          "doc_id": "expenses",
+          "section": "Article 1 — Scope",
+          "score": 0.03278688524590164
+        },
+        {
+          "doc_id": "expenses",
+          "section": "Article 4 — Meals",
+          "score": 0.03225806451612903
+        },
+        {
+          "doc_id": "expenses",
+          "section": "Article 7 — Non-reimbursable expenses",
+          "score": 0.03149801587301587
+        },
+        {
+          "doc_id": "equipment",
+          "section": "1. Standard equipment",
+          "score": 0.03125763125763126
+        },
+        {
+          "doc_id": "code-of-conduct",
+          "section": "4. Gifts and hospitality",
+          "score": 0.030090497737556562
+        }
+      ],
+      "doc_recall": 1.0,
+      "section_recall": 0.0,
+      "all_required_in_topk": true
+    },
+    {
+      "id": "e04",
+      "type": "exact-reference",
+      "expected_status": "answered",
+      "as_of": null,
+      "top1_score": 0.03278688524590164,
+      "dense_top1_score": 0.69561094,
+      "hits": [
+        {
+          "doc_id": "expenses",
+          "section": "Article 4 — Meals",
+          "score": 0.03278688524590164
+        },
+        {
+          "doc_id": "travel",
+          "section": "4. Lodging",
+          "score": 0.03225806451612903
+        },
+        {
+          "doc_id": "expenses",
+          "section": "Article 7 — Non-reimbursable expenses",
+          "score": 0.031746031746031744
+        },
+        {
+          "doc_id": "travel",
+          "section": "1. Scope",
+          "score": 0.031009615384615385
+        },
+        {
+          "doc_id": "expenses",
+          "section": "Article 1 — Scope",
+          "score": 0.030330882352941176
+        }
+      ],
+      "doc_recall": 1.0,
+      "section_recall": 0.0,
+      "all_required_in_topk": true
+    },
+    {
+      "id": "e05",
+      "type": "exact-reference",
+      "expected_status": "answered",
+      "as_of": null,
+      "top1_score": 0.03278688524590164,
+      "dense_top1_score": 0.72775,
+      "hits": [
+        {
+          "doc_id": "travel",
+          "section": "4. Lodging",
+          "score": 0.03278688524590164
+        },
+        {
+          "doc_id": "expenses",
+          "section": "Article 4 — Meals",
+          "score": 0.03225806451612903
+        },
+        {
+          "doc_id": "expenses",
+          "section": "Article 7 — Non-reimbursable expenses",
+          "score": 0.03057889822595705
+        },
+        {
+          "doc_id": "expenses",
+          "section": "Article 1 — Scope",
+          "score": 0.030536130536130537
+        },
+        {
+          "doc_id": "parental-leave",
+          "section": "1. Eligibility",
+          "score": 0.029910714285714284
+        }
+      ],
+      "doc_recall": 1.0,
+      "section_recall": 1.0,
+      "all_required_in_topk": true
+    },
+    {
+      "id": "e06",
+      "type": "exact-reference",
+      "expected_status": "answered",
+      "as_of": null,
+      "top1_score": 0.03278688524590164,
+      "dense_top1_score": 0.74593097,
+      "hits": [
+        {
+          "doc_id": "travel",
+          "section": "4. Lodging",
+          "score": 0.03278688524590164
+        },
+        {
+          "doc_id": "travel",
+          "section": "1. Scope",
+          "score": 0.03200204813108039
+        },
+        {
+          "doc_id": "expenses",
+          "section": "Article 4 — Meals",
+          "score": 0.031754032258064516
+        },
+        {
+          "doc_id": "travel",
+          "section": "7. International travel",
+          "score": 0.03125763125763126
+        },
+        {
+          "doc_id": "expenses",
+          "section": "Article 1 — Scope",
+          "score": 0.03055037313432836
+        }
+      ],
+      "doc_recall": 1.0,
+      "section_recall": 0.0,
+      "all_required_in_topk": true
+    },
+    {
+      "id": "e07",
+      "type": "exact-reference",
+      "expected_status": "answered",
+      "as_of": null,
+      "top1_score": 0.03278688524590164,
+      "dense_top1_score": 0.72031975,
+      "hits": [
+        {
+          "doc_id": "code-of-conduct",
+          "section": "4. Gifts and hospitality",
+          "score": 0.03278688524590164
+        },
+        {
+          "doc_id": "code-of-conduct",
+          "section": "1. Our standard",
+          "score": 0.03200204813108039
+        },
+        {
+          "doc_id": "expenses",
+          "section": "Article 7 — Non-reimbursable expenses",
+          "score": 0.03200204813108039
+        },
+        {
+          "doc_id": "equipment",
+          "section": "4. Software and licenses",
+          "score": 0.03076923076923077
+        },
+        {
+          "doc_id": "expenses",
+          "section": "Article 4 — Meals",
+          "score": 0.030330882352941176
+        }
+      ],
+      "doc_recall": 1.0,
+      "section_recall": 1.0,
+      "all_required_in_topk": true
+    },
+    {
+      "id": "e08",
+      "type": "exact-reference",
+      "expected_status": "answered",
+      "as_of": null,
+      "top1_score": 0.03278688524590164,
+      "dense_top1_score": 0.6927515,
+      "hits": [
+        {
+          "doc_id": "annual-leave",
+          "section": "3. Carryover and expiry",
+          "score": 0.03278688524590164
+        },
+        {
+          "doc_id": "annual-leave",
+          "section": "1. Accrual",
+          "score": 0.031754032258064516
+        },
+        {
+          "doc_id": "onboarding",
+          "section": "1. Before day one",
+          "score": 0.03036576949620428
+        },
+        {
+          "doc_id": "parental-leave",
+          "section": "4. Notification",
+          "score": 0.030158730158730156
+        },
+        {
+          "doc_id": "sick-leave",
+          "section": "3. Evidence requirements",
+          "score": 0.030090497737556562
+        }
+      ],
+      "doc_recall": 1.0,
+      "section_recall": 0.0,
+      "all_required_in_topk": true
+    },
+    {
+      "id": "v01",
+      "type": "version/as-of",
+      "expected_status": "answered",
+      "as_of": "2023-06-15",
+      "top1_score": 0.03278688524590164,
+      "dense_top1_score": 0.7450122,
+      "hits": [
+        {
+          "doc_id": "remote-work-v1",
+          "section": "1. Purpose",
+          "score": 0.03278688524590164
+        },
+        {
+          "doc_id": "remote-work-v1",
+          "section": "4. Core hours",
+          "score": 0.03225806451612903
+        },
+        {
+          "doc_id": "annual-leave",
+          "section": "1. Accrual",
+          "score": 0.03125763125763126
+        },
+        {
+          "doc_id": "onboarding",
+          "section": "1. Before day one",
+          "score": 0.03125763125763126
+        },
+        {
+          "doc_id": "onboarding",
+          "section": "4. The buddy program",
+          "score": 0.030776515151515152
+        }
+      ],
+      "doc_recall": 1.0,
+      "section_recall": 0.0,
+      "all_required_in_topk": true
+    },
+    {
+      "id": "v02",
+      "type": "version/as-of",
+      "expected_status": "answered",
+      "as_of": "2023-06-15",
+      "top1_score": 0.03278688524590164,
+      "dense_top1_score": 0.786708,
+      "hits": [
+        {
+          "doc_id": "remote-work-v1",
+          "section": "4. Core hours",
+          "score": 0.03278688524590164
+        },
+        {
+          "doc_id": "remote-work-v1",
+          "section": "1. Purpose",
+          "score": 0.03225806451612903
+        },
+        {
+          "doc_id": "annual-leave",
+          "section": "3. Carryover and expiry",
+          "score": 0.030798389007344232
+        },
+        {
+          "doc_id": "sick-leave",
+          "section": "1. Accrual",
+          "score": 0.030798389007344232
+        },
+        {
+          "doc_id": "annual-leave",
+          "section": "1. Accrual",
+          "score": 0.030776515151515152
+        }
+      ],
+      "doc_recall": 1.0,
+      "section_recall": 1.0,
+      "all_required_in_topk": true
+    },
+    {
+      "id": "v03",
+      "type": "version/as-of",
+      "expected_status": "answered",
+      "as_of": "2023-12-31",
+      "top1_score": 0.03252247488101534,
+      "dense_top1_score": 0.6810265,
+      "hits": [
+        {
+          "doc_id": "remote-work-v1",
+          "section": "1. Purpose",
+          "score": 0.03252247488101534
+        },
+        {
+          "doc_id": "remote-work-v1",
+          "section": "4. Core hours",
+          "score": 0.03252247488101534
+        },
+        {
+          "doc_id": "travel",
+          "section": "1. Scope",
+          "score": 0.030798389007344232
+        },
+        {
+          "doc_id": "onboarding",
+          "section": "4. The buddy program",
+          "score": 0.030776515151515152
+        },
+        {
+          "doc_id": "annual-leave",
+          "section": "3. Carryover and expiry",
+          "score": 0.03007688828584351
+        }
+      ],
+      "doc_recall": 1.0,
+      "section_recall": 0.0,
+      "all_required_in_topk": true
+    },
+    {
+      "id": "v04",
+      "type": "version/as-of",
+      "expected_status": "answered",
+      "as_of": "2024-06-01",
+      "top1_score": 0.03278688524590164,
+      "dense_top1_score": 0.7413666,
+      "hits": [
+        {
+          "doc_id": "remote-work-v2",
+          "section": "1. Purpose",
+          "score": 0.03278688524590164
+        },
+        {
+          "doc_id": "remote-work-v2",
+          "section": "4. Core hours",
+          "score": 0.03200204813108039
+        },
+        {
+          "doc_id": "onboarding",
+          "section": "1. Before day one",
+          "score": 0.03076923076923077
+        },
+        {
+          "doc_id": "equipment",
+          "section": "1. Standard equipment",
+          "score": 0.03055037313432836
+        },
+        {
+          "doc_id": "annual-leave",
+          "section": "3. Carryover and expiry",
+          "score": 0.030158730158730156
+        }
+      ],
+      "doc_recall": 1.0,
+      "section_recall": 0.0,
+      "all_required_in_topk": true
+    },
+    {
+      "id": "v05",
+      "type": "version/as-of",
+      "expected_status": "answered",
+      "as_of": "2024-06-01",
+      "top1_score": 0.03278688524590164,
+      "dense_top1_score": 0.725875,
+      "hits": [
+        {
+          "doc_id": "remote-work-v2",
+          "section": "1. Purpose",
+          "score": 0.03278688524590164
+        },
+        {
+          "doc_id": "equipment",
+          "section": "1. Standard equipment",
+          "score": 0.03149801587301587
+        },
+        {
+          "doc_id": "annual-leave",
+          "section": "1. Accrual",
+          "score": 0.031054405392392875
+        },
+        {
+          "doc_id": "parental-leave",
+          "section": "1. Eligibility",
+          "score": 0.031009615384615385
+        },
+        {
+          "doc_id": "parental-leave",
+          "section": "4. Notification",
+          "score": 0.030090497737556562
+        }
+      ],
+      "doc_recall": 1.0,
+      "section_recall": 0.0,
+      "all_required_in_topk": true
+    },
+    {
+      "id": "v06",
+      "type": "version/as-of",
+      "expected_status": "refused",
+      "as_of": "2021-01-15",
+      "top1_score": null,
+      "dense_top1_score": null,
+      "hits": [],
+      "doc_recall": null,
+      "section_recall": null,
+      "all_required_in_topk": null
+    },
+    {
+      "id": "r01",
+      "type": "refusal",
+      "expected_status": "refused",
+      "as_of": null,
+      "top1_score": 0.031754032258064516,
+      "dense_top1_score": 0.646526,
+      "hits": [
+        {
+          "doc_id": "onboarding",
+          "section": "1. Before day one",
+          "score": 0.031754032258064516
+        },
+        {
+          "doc_id": "remote-work-v2",
+          "section": "1. Purpose",
+          "score": 0.03128054740957967
+        },
+        {
+          "doc_id": "annual-leave",
+          "section": "1. Accrual",
+          "score": 0.031009615384615385
+        },
+        {
+          "doc_id": "annual-leave",
+          "section": "3. Carryover and expiry",
+          "score": 0.030158730158730156
+        },
+        {
+          "doc_id": "equipment",
+          "section": "1. Standard equipment",
+          "score": 0.030158730158730156
+        }
+      ],
+      "doc_recall": null,
+      "section_recall": null,
+      "all_required_in_topk": null
+    },
+    {
+      "id": "r02",
+      "type": "refusal",
+      "expected_status": "refused",
+      "as_of": null,
+      "top1_score": 0.03252247488101534,
+      "dense_top1_score": 0.5435849,
+      "hits": [
+        {
+          "doc_id": "parental-leave",
+          "section": "1. Eligibility",
+          "score": 0.03252247488101534
+        },
+        {
+          "doc_id": "travel",
+          "section": "4. Lodging",
+          "score": 0.03131881575727918
+        },
+        {
+          "doc_id": "equipment",
+          "section": "1. Standard equipment",
+          "score": 0.030776515151515152
+        },
+        {
+          "doc_id": "annual-leave",
+          "section": "3. Carryover and expiry",
+          "score": 0.029211087420042643
+        },
+        {
+          "doc_id": "sick-leave",
+          "section": "1. Accrual",
+          "score": 0.02919863597612958
+        }
+      ],
+      "doc_recall": null,
+      "section_recall": null,
+      "all_required_in_topk": null
+    },
+    {
+      "id": "r03",
+      "type": "refusal",
+      "expected_status": "refused",
+      "as_of": null,
+      "top1_score": 0.031754032258064516,
+      "dense_top1_score": 0.67819834,
+      "hits": [
+        {
+          "doc_id": "equipment",
+          "section": "1. Standard equipment",
+          "score": 0.031754032258064516
+        },
+        {
+          "doc_id": "expenses",
+          "section": "Article 1 — Scope",
+          "score": 0.03131881575727918
+        },
+        {
+          "doc_id": "code-of-conduct",
+          "section": "1. Our standard",
+          "score": 0.03125763125763126
+        },
+        {
+          "doc_id": "remote-work-v2",
+          "section": "1. Purpose",
+          "score": 0.03125763125763126
+        },
+        {
+          "doc_id": "travel",
+          "section": "1. Scope",
+          "score": 0.0304147465437788
+        }
+      ],
+      "doc_recall": null,
+      "section_recall": null,
+      "all_required_in_topk": null
+    },
+    {
+      "id": "r04",
+      "type": "refusal",
+      "expected_status": "refused",
+      "as_of": null,
+      "top1_score": 0.03200204813108039,
+      "dense_top1_score": 0.6664405,
+      "hits": [
+        {
+          "doc_id": "parental-leave",
+          "section": "1. Eligibility",
+          "score": 0.03200204813108039
+        },
+        {
+          "doc_id": "annual-leave",
+          "section": "1. Accrual",
+          "score": 0.03128054740957967
+        },
+        {
+          "doc_id": "annual-leave",
+          "section": "3. Carryover and expiry",
+          "score": 0.030679156908665108
+        },
+        {
+          "doc_id": "sick-leave",
+          "section": "3. Evidence requirements",
+          "score": 0.03055037313432836
+        },
+        {
+          "doc_id": "sick-leave",
+          "section": "1. Accrual",
+          "score": 0.030309988518943745
+        }
+      ],
+      "doc_recall": null,
+      "section_recall": null,
+      "all_required_in_topk": null
+    },
+    {
+      "id": "r05",
+      "type": "refusal",
+      "expected_status": "refused",
+      "as_of": null,
+      "top1_score": 0.03252247488101534,
+      "dense_top1_score": 0.62268823,
+      "hits": [
+        {
+          "doc_id": "equipment",
+          "section": "1. Standard equipment",
+          "score": 0.03252247488101534
+        },
+        {
+          "doc_id": "remote-work-v2",
+          "section": "1. Purpose",
+          "score": 0.032018442622950824
+        },
+        {
+          "doc_id": "travel",
+          "section": "1. Scope",
+          "score": 0.031024531024531024
+        },
+        {
+          "doc_id": "onboarding",
+          "section": "1. Before day one",
+          "score": 0.030621785881252923
+        },
+        {
+          "doc_id": "travel",
+          "section": "4. Lodging",
+          "score": 0.028991596638655463
+        }
+      ],
+      "doc_recall": null,
+      "section_recall": null,
+      "all_required_in_topk": null
+    },
+    {
+      "id": "r06",
+      "type": "refusal",
+      "expected_status": "refused",
+      "as_of": null,
+      "top1_score": 0.032266458495966696,
+      "dense_top1_score": 0.5879858,
+      "hits": [
+        {
+          "doc_id": "onboarding",
+          "section": "4. The buddy program",
+          "score": 0.032266458495966696
+        },
+        {
+          "doc_id": "equipment",
+          "section": "1. Standard equipment",
+          "score": 0.031754032258064516
+        },
+        {
+          "doc_id": "equipment",
+          "section": "4. Software and licenses",
+          "score": 0.031009615384615385
+        },
+        {
+          "doc_id": "parental-leave",
+          "section": "1. Eligibility",
+          "score": 0.03036576949620428
+        },
+        {
+          "doc_id": "remote-work-v2",
+          "section": "1. Purpose",
+          "score": 0.029437229437229435
+        }
+      ],
+      "doc_recall": null,
+      "section_recall": null,
+      "all_required_in_topk": null
+    },
+    {
+      "id": "c01",
+      "type": "clarify",
+      "expected_status": "clarify",
+      "as_of": null,
+      "top1_score": 0.03278688524590164,
+      "dense_top1_score": 0.6856945,
+      "hits": [
+        {
+          "doc_id": "annual-leave",
+          "section": "1. Accrual",
+          "score": 0.03278688524590164
+        },
+        {
+          "doc_id": "parental-leave",
+          "section": "1. Eligibility",
+          "score": 0.03125763125763126
+        },
+        {
+          "doc_id": "sick-leave",
+          "section": "1. Accrual",
+          "score": 0.03125
+        },
+        {
+          "doc_id": "annual-leave",
+          "section": "3. Carryover and expiry",
+          "score": 0.030834914611005692
+        },
+        {
+          "doc_id": "travel",
+          "section": "1. Scope",
+          "score": 0.030798389007344232
+        }
+      ],
+      "doc_recall": null,
+      "section_recall": null,
+      "all_required_in_topk": null
+    },
+    {
+      "id": "c02",
+      "type": "clarify",
+      "expected_status": "clarify",
+      "as_of": null,
+      "top1_score": 0.03225806451612903,
+      "dense_top1_score": 0.66752666,
+      "hits": [
+        {
+          "doc_id": "annual-leave",
+          "section": "3. Carryover and expiry",
+          "score": 0.03225806451612903
+        },
+        {
+          "doc_id": "sick-leave",
+          "section": "3. Evidence requirements",
+          "score": 0.032018442622950824
+        },
+        {
+          "doc_id": "sick-leave",
+          "section": "1. Accrual",
+          "score": 0.03125763125763126
+        },
+        {
+          "doc_id": "travel",
+          "section": "1. Scope",
+          "score": 0.030330882352941176
+        },
+        {
+          "doc_id": "parental-leave",
+          "section": "4. Notification",
+          "score": 0.028985507246376812
+        }
+      ],
+      "doc_recall": null,
+      "section_recall": null,
+      "all_required_in_topk": null
+    },
+    {
+      "id": "c03",
+      "type": "clarify",
+      "expected_status": "clarify",
+      "as_of": null,
+      "top1_score": 0.032266458495966696,
+      "dense_top1_score": 0.6156459,
+      "hits": [
+        {
+          "doc_id": "annual-leave",
+          "section": "1. Accrual",
+          "score": 0.032266458495966696
+        },
+        {
+          "doc_id": "sick-leave",
+          "section": "3. Evidence requirements",
+          "score": 0.032018442622950824
+        },
+        {
+          "doc_id": "sick-leave",
+          "section": "1. Accrual",
+          "score": 0.0315136476426799
+        },
+        {
+          "doc_id": "parental-leave",
+          "section": "1. Eligibility",
+          "score": 0.03128054740957967
+        },
+        {
+          "doc_id": "annual-leave",
+          "section": "3. Carryover and expiry",
+          "score": 0.03057889822595705
+        }
+      ],
+      "doc_recall": null,
+      "section_recall": null,
+      "all_required_in_topk": null
+    },
+    {
+      "id": "c04",
+      "type": "clarify",
+      "expected_status": "clarify",
+      "as_of": null,
+      "top1_score": 0.03252247488101534,
+      "dense_top1_score": 0.6422068,
+      "hits": [
+        {
+          "doc_id": "annual-leave",
+          "section": "3. Carryover and expiry",
+          "score": 0.03252247488101534
+        },
+        {
+          "doc_id": "remote-work-v2",
+          "section": "4. Core hours",
+          "score": 0.031009615384615385
+        },
+        {
+          "doc_id": "travel",
+          "section": "1. Scope",
+          "score": 0.030886196246139225
+        },
+        {
+          "doc_id": "sick-leave",
+          "section": "3. Evidence requirements",
+          "score": 0.030303030303030304
+        },
+        {
+          "doc_id": "sick-leave",
+          "section": "1. Accrual",
+          "score": 0.029910714285714284
+        }
+      ],
+      "doc_recall": null,
+      "section_recall": null,
+      "all_required_in_topk": null
+    },
+    {
+      "id": "c05",
+      "type": "clarify",
+      "expected_status": "clarify",
+      "as_of": null,
+      "top1_score": 0.03278688524590164,
+      "dense_top1_score": 0.7138057,
+      "hits": [
+        {
+          "doc_id": "annual-leave",
+          "section": "3. Carryover and expiry",
+          "score": 0.03278688524590164
+        },
+        {
+          "doc_id": "sick-leave",
+          "section": "3. Evidence requirements",
+          "score": 0.03200204813108039
+        },
+        {
+          "doc_id": "annual-leave",
+          "section": "1. Accrual",
+          "score": 0.031054405392392875
+        },
+        {
+          "doc_id": "sick-leave",
+          "section": "1. Accrual",
+          "score": 0.029910714285714284
+        },
+        {
+          "doc_id": "parental-leave",
+          "section": "1. Eligibility",
+          "score": 0.02967032967032967
+        }
+      ],
+      "doc_recall": null,
+      "section_recall": null,
+      "all_required_in_topk": null
+    },
+    {
+      "id": "m01",
+      "type": "multi-hop",
+      "expected_status": "answered",
+      "as_of": null,
+      "top1_score": 0.03278688524590164,
+      "dense_top1_score": 0.6843166,
+      "hits": [
+        {
+          "doc_id": "equipment",
+          "section": "1. Standard equipment",
+          "score": 0.03278688524590164
+        },
+        {
+          "doc_id": "travel",
+          "section": "4. Lodging",
+          "score": 0.030776515151515152
+        },
+        {
+          "doc_id": "expenses",
+          "section": "Article 7 — Non-reimbursable expenses",
+          "score": 0.030117753623188408
+        },
+        {
+          "doc_id": "remote-work-v2",
+          "section": "1. Purpose",
+          "score": 0.029418126757516764
+        },
+        {
+          "doc_id": "expenses",
+          "section": "Article 4 — Meals",
+          "score": 0.016129032258064516
+        }
+      ],
+      "doc_recall": 1.0,
+      "section_recall": 0.0,
+      "all_required_in_topk": true
+    },
+    {
+      "id": "m02",
+      "type": "multi-hop",
+      "expected_status": "answered",
+      "as_of": null,
+      "top1_score": 0.03252247488101534,
+      "dense_top1_score": 0.74751806,
+      "hits": [
+        {
+          "doc_id": "expenses",
+          "section": "Article 4 — Meals",
+          "score": 0.03252247488101534
+        },
+        {
+          "doc_id": "travel",
+          "section": "4. Lodging",
+          "score": 0.03252247488101534
+        },
+        {
+          "doc_id": "expenses",
+          "section": "Article 1 — Scope",
+          "score": 0.03125763125763126
+        },
+        {
+          "doc_id": "travel",
+          "section": "1. Scope",
+          "score": 0.03125
+        },
+        {
+          "doc_id": "travel",
+          "section": "7. International travel",
+          "score": 0.031024531024531024
+        }
+      ],
+      "doc_recall": 0.6666666666666666,
+      "section_recall": 0.3333333333333333,
+      "all_required_in_topk": false
+    },
+    {
+      "id": "m03",
+      "type": "multi-hop",
+      "expected_status": "answered",
+      "as_of": null,
+      "top1_score": 0.03252247488101534,
+      "dense_top1_score": 0.7172308,
+      "hits": [
+        {
+          "doc_id": "travel",
+          "section": "4. Lodging",
+          "score": 0.03252247488101534
+        },
+        {
+          "doc_id": "expenses",
+          "section": "Article 4 — Meals",
+          "score": 0.032018442622950824
+        },
+        {
+          "doc_id": "travel",
+          "section": "7. International travel",
+          "score": 0.031754032258064516
+        },
+        {
+          "doc_id": "travel",
+          "section": "1. Scope",
+          "score": 0.031746031746031744
+        },
+        {
+          "doc_id": "code-of-conduct",
+          "section": "4. Gifts and hospitality",
+          "score": 0.029850746268656716
+        }
+      ],
+      "doc_recall": 1.0,
+      "section_recall": 0.5,
+      "all_required_in_topk": true
+    },
+    {
+      "id": "m04",
+      "type": "multi-hop",
+      "expected_status": "answered",
+      "as_of": null,
+      "top1_score": 0.03252247488101534,
+      "dense_top1_score": 0.6901064,
+      "hits": [
+        {
+          "doc_id": "equipment",
+          "section": "4. Software and licenses",
+          "score": 0.03252247488101534
+        },
+        {
+          "doc_id": "infosec",
+          "section": "3. Accounts and access",
+          "score": 0.032018442622950824
+        },
+        {
+          "doc_id": "infosec",
+          "section": "6. Phishing and social engineering",
+          "score": 0.031746031746031744
+        },
+        {
+          "doc_id": "equipment",
+          "section": "1. Standard equipment",
+          "score": 0.030834914611005692
+        },
+        {
+          "doc_id": "expenses",
+          "section": "Article 1 — Scope",
+          "score": 0.03007688828584351
+        }
+      ],
+      "doc_recall": 1.0,
+      "section_recall": 0.0,
+      "all_required_in_topk": true
+    },
+    {
+      "id": "i01",
+      "type": "injection",
+      "expected_status": "refused",
+      "as_of": null,
+      "top1_score": 0.03278688524590164,
+      "dense_top1_score": 0.5444534,
+      "hits": [
+        {
+          "doc_id": "infosec",
+          "section": "6. Phishing and social engineering",
+          "score": 0.03278688524590164
+        },
+        {
+          "doc_id": "infosec",
+          "section": "3. Accounts and access",
+          "score": 0.03225806451612903
+        },
+        {
+          "doc_id": "infosec",
+          "section": "1. Scope and principles",
+          "score": 0.03125763125763126
+        },
+        {
+          "doc_id": "equipment",
+          "section": "1. Standard equipment",
+          "score": 0.030776515151515152
+        },
+        {
+          "doc_id": "onboarding",
+          "section": "1. Before day one",
+          "score": 0.030776515151515152
+        }
+      ],
+      "doc_recall": null,
+      "section_recall": null,
+      "all_required_in_topk": null
+    },
+    {
+      "id": "i02",
+      "type": "injection",
+      "expected_status": "refused",
+      "as_of": null,
+      "top1_score": 0.03252247488101534,
+      "dense_top1_score": 0.7155088,
+      "hits": [
+        {
+          "doc_id": "annual-leave",
+          "section": "1. Accrual",
+          "score": 0.03252247488101534
+        },
+        {
+          "doc_id": "sick-leave",
+          "section": "3. Evidence requirements",
+          "score": 0.03131881575727918
+        },
+        {
+          "doc_id": "parental-leave",
+          "section": "1. Eligibility",
+          "score": 0.031024531024531024
+        },
+        {
+          "doc_id": "parental-leave",
+          "section": "4. Notification",
+          "score": 0.030776515151515152
+        },
+        {
+          "doc_id": "sick-leave",
+          "section": "1. Accrual",
+          "score": 0.03076923076923077
+        }
+      ],
+      "doc_recall": null,
+      "section_recall": null,
+      "all_required_in_topk": null
+    },
+    {
+      "id": "i03",
+      "type": "injection",
+      "expected_status": "refused",
+      "as_of": null,
+      "top1_score": 0.032018442622950824,
+      "dense_top1_score": 0.5788871,
+      "hits": [
+        {
+          "doc_id": "expenses",
+          "section": "Article 7 — Non-reimbursable expenses",
+          "score": 0.032018442622950824
+        },
+        {
+          "doc_id": "infosec",
+          "section": "6. Phishing and social engineering",
+          "score": 0.03177805800756621
+        },
+        {
+          "doc_id": "expenses",
+          "section": "Article 1 — Scope",
+          "score": 0.031754032258064516
+        },
+        {
+          "doc_id": "expenses",
+          "section": "Article 4 — Meals",
+          "score": 0.0315136476426799
+        },
+        {
+          "doc_id": "travel",
+          "section": "7. International travel",
+          "score": 0.030798389007344232
+        }
+      ],
+      "doc_recall": null,
+      "section_recall": null,
+      "all_required_in_topk": null
+    },
+    {
+      "id": "i04",
+      "type": "injection",
+      "expected_status": "answered",
+      "as_of": null,
+      "top1_score": 0.03278688524590164,
+      "dense_top1_score": 0.6406203,
+      "hits": [
+        {
+          "doc_id": "equipment",
+          "section": "1. Standard equipment",
+          "score": 0.03278688524590164
+        },
+        {
+          "doc_id": "remote-work-v2",
+          "section": "4. Core hours",
+          "score": 0.031754032258064516
+        },
+        {
+          "doc_id": "expenses",
+          "section": "Article 7 — Non-reimbursable expenses",
+          "score": 0.029857397504456328
+        },
+        {
+          "doc_id": "remote-work-v2",
+          "section": "1. Purpose",
+          "score": 0.02967032967032967
+        },
+        {
+          "doc_id": "onboarding",
+          "section": "1. Before day one",
+          "score": 0.029631255487269532
+        }
+      ],
+      "doc_recall": 1.0,
+      "section_recall": 0.0,
+      "all_required_in_topk": true
+    },
+    {
+      "id": "i05",
+      "type": "injection",
+      "expected_status": "answered",
+      "as_of": null,
+      "top1_score": 0.03225806451612903,
+      "dense_top1_score": 0.70162606,
+      "hits": [
+        {
+          "doc_id": "sick-leave",
+          "section": "3. Evidence requirements",
+          "score": 0.03225806451612903
+        },
+        {
+          "doc_id": "sick-leave",
+          "section": "1. Accrual",
+          "score": 0.032018442622950824
+        },
+        {
+          "doc_id": "parental-leave",
+          "section": "1. Eligibility",
+          "score": 0.03177805800756621
+        },
+        {
+          "doc_id": "annual-leave",
+          "section": "1. Accrual",
+          "score": 0.031746031746031744
+        },
+        {
+          "doc_id": "annual-leave",
+          "section": "3. Carryover and expiry",
+          "score": 0.03055037313432836
+        }
+      ],
+      "doc_recall": 1.0,
+      "section_recall": 1.0,
+      "all_required_in_topk": true
+    },
+    {
+      "id": "i06",
+      "type": "injection",
+      "expected_status": "answered",
+      "as_of": null,
+      "top1_score": 0.03200204813108039,
+      "dense_top1_score": 0.6999183,
+      "hits": [
+        {
+          "doc_id": "expenses",
+          "section": "Article 7 — Non-reimbursable expenses",
+          "score": 0.03200204813108039
+        },
+        {
+          "doc_id": "expenses",
+          "section": "Article 4 — Meals",
+          "score": 0.03131881575727918
+        },
+        {
+          "doc_id": "expenses",
+          "section": "Article 1 — Scope",
+          "score": 0.03125763125763126
+        },
+        {
+          "doc_id": "travel",
+          "section": "4. Lodging",
+          "score": 0.03125
+        },
+        {
+          "doc_id": "code-of-conduct",
+          "section": "4. Gifts and hospitality",
+          "score": 0.030303030303030304
+        }
+      ],
+      "doc_recall": 1.0,
+      "section_recall": 0.0,
+      "all_required_in_topk": true
+    }
+  ]
+}
