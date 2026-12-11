@@ -15,11 +15,11 @@ tsconfig.tsbuildinfo
 .impeccable/
 opencode.jsonc
 skills-lock.json
+
 # Historical plans and scratch docs
 rough-plan/
 philosophy-docs/
 DESIGN.md
 PRODUCT.md
-.vercel
 .env.local
 .env.*.local
