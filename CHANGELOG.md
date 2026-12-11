@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Monorepo layout: `frontend/` (Next.js) and `backend/` (FastAPI, corpus, scripts, tests, evals). Root `vercel.json` now declares Vercel Services (`frontend/` and `backend/` at `api.index:app`) with `/api/*` rewrites; runtime deps live in `backend/requirements.txt`, full dev/ingestion/eval deps in `backend/requirements-dev.txt`; `.github/workflows/ci.yml` runs backend `ruff` + `pytest` and frontend `npm test` + `npm run build`.
 - Planning docs covering goals, architecture, LangGraph flow, and target project structure.
 - Architecture review adoption (`docs/ARCHITECTURE.md`, ADRs 0002/0003/0005 amended): `bge-small-en-v1.5` embeddings with tokenizer-checked ~300–350-token chunks, manifest-based version resolution, raw-cosine relevance thresholds, structured citation verification, corpus + golden-set specs, context budget, and operational keep-alive/spend protection.
 - ADR-0006 — chat history is client-side only (localStorage).

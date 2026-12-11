@@ -26,8 +26,8 @@ FastAPI (Vercel)
 GET /api/health  ──cheap Qdrant call──►  Qdrant   (keep-alive target)
 
 Developer laptop
-  scripts/seed.py  ──parse/chunk/batch-embed via OpenRouter──►  Qdrant
-  data/sample_policies/ + manifest.yaml  (fictional MD/DOCX/PDF, in-repo)
+  backend/scripts/seed.py  ──parse/chunk/batch-embed via OpenRouter──►  Qdrant
+  backend/data/sample_policies/ + manifest.yaml  (fictional MD/DOCX/PDF, in-repo)
 ```
 
 Frontend never talks to Qdrant or OpenRouter directly — only through FastAPI.
@@ -52,7 +52,7 @@ START
 ```
 
 - **`broaden_query` (no LLM):** drop the section filter, raise k from 5 to 10, search on the original (unrewritten) question, then re-grade.
-- **Ambiguity detection (no LLM):** among top-5, `close = {family_id where top1.score − score < DELTA and score ≥ TAU_LOW}`; if `len(close) ≥ 2` and the question has no section ref and names no family → clarify. `clarify_question` is a template built from the close families' titles. `DELTA` is `settings.ambiguity_delta` (default `0.05`) in `api/core/config.py`; implemented in `api/services/grader.py` (`grade_relevance`), with as-of/section extraction in `api/services/query.py`.
+- **Ambiguity detection (no LLM):** among top-5, `close = {family_id where top1.score − score < DELTA and score ≥ TAU_LOW}`; if `len(close) ≥ 2` and the question has no section ref and names no family → clarify. `clarify_question` is a template built from the close families' titles. `DELTA` is `settings.ambiguity_delta` (default `0.05`) in `backend/api/core/config.py`; implemented in `backend/api/services/grader.py` (`grade_relevance`), with as-of/section extraction in `backend/api/services/query.py`.
 - **Threshold calibration:** run the golden set in retrieval-only mode (no LLM, free), collect top-1 dense scores for answerable vs unanswerable questions, pick `TAU_LOW`/`TAU_HIGH` at the separation point, store them in config, commit the score plot to the README.
 
 ### State schema
@@ -169,7 +169,7 @@ No streaming. Frontend shows a "searching policies…" state, then renders one b
 
 Deliberately omit a topic (e.g. stock options) for refusal tests. Draft with an LLM from a spec, then hand-edit the planted conflicts.
 
-**Manifest** (`data/sample_policies/manifest.yaml`, one entry per document):
+**Manifest** (`backend/data/sample_policies/manifest.yaml`, one entry per document):
 
 ```yaml
 doc_id: remote-work-v2
@@ -182,7 +182,7 @@ department: HR
 
 ## Ingestion (developer-side only)
 
-`scripts/seed.py`: read `data/sample_policies/` + manifest → parse → chunk (tokenizer-checked) → embed → upsert to Qdrant with payload metadata. No `/ingest` API. Idempotent: `python scripts/seed.py --recreate` rebuilds a deleted cluster in ~2 minutes. ADR-0005.
+`backend/scripts/seed.py`: read `backend/data/sample_policies/` + manifest → parse → chunk (tokenizer-checked) → embed → upsert to Qdrant with payload metadata. No `/ingest` API. Idempotent: `python backend/scripts/seed.py --recreate` rebuilds a deleted cluster in ~2 minutes. ADR-0005.
 
 Parsing: corpus is authored in **MD/DOCX** with one or two PDFs to prove the path; simple PDFs parsed with `pymupdf4llm`; MinerU only if a PDF defeats it (it runs on the laptop, never in the Vercel bundle).
 
@@ -190,25 +190,27 @@ Parsing: corpus is authored in **MD/DOCX** with one or two PDFs to prove the pat
 
 ```
 README.md            portfolio landing page — required contents listed under Evaluation
-api/                FastAPI on Vercel
+backend/api/        FastAPI on Vercel
   graph/            state.py, nodes.py, builder.py
   routers/chat.py
   services/         errors.py, manifest.py, parsing.py, chunking.py, embeddings.py,
                     retrieval.py (search_dense + HybridRetriever), query.py, grader.py,
                     generation.py
   core/             config.py, vector_store.py
-src/                Next.js App Router
+frontend/src/       Next.js App Router
   app/page.tsx      chat UI (localStorage history, "searching policies…" state)
-scripts/seed.py     + author_binary_docs.py (regenerates the DOCX/PDF sample docs)
-data/sample_policies/  *.md/*.docx/*.pdf + manifest.yaml
-evals/              golden set (JSONL) + runner (run.py) + plot_tau.py; results in evals/results/
+backend/scripts/    seed.py + author_binary_docs.py (regenerates the DOCX/PDF sample docs)
+backend/data/sample_policies/  *.md/*.docx/*.pdf + manifest.yaml
+backend/evals/      golden set (JSONL) + runner (run.py) + plot_tau.py; results in `backend/evals/results/`
 docs/               this file, GLOSSARY.md, adr/
-.github/workflows/  keep-alive cron (every 3–4 days, hits /api/health)
+backend/requirements.txt / requirements-dev.txt  runtime vs full dev deps
+vercel.json         Vercel Services (frontend + backend)
+.github/workflows/  CI + keep-alive cron (health every 3–4 days)
 ```
 
 ## Evaluation
 
-Golden set of **~50 questions** in `evals/` as JSONL with fields `id, type, question, expected_status, must_cite (doc/section), as_of, notes`:
+Golden set of **~50 questions** in `backend/evals/` as JSONL with fields `id, type, question, expected_status, must_cite (doc/section), as_of, notes`:
 
 | Type | Count |
 |---|---|
@@ -222,14 +224,14 @@ Golden set of **~50 questions** in `evals/` as JSONL with fields `id, type, ques
 
 Metrics: **recall@5** (retrieval-only, free), **citation precision**, **refusal precision and recall**, **faithfulness** (LLM judge on the golden set — the number that proves the guardrails work).
 
-**Run mode (settled):** local `python -m evals.run`, plus `--no-llm` for the free retrieval metrics. Results committed to `evals/results/`, table pasted into the README. No CI runs unless CI exists; no paid LLM calls in CI by default.
+**Run mode (settled):** local `python -m evals.run`, plus `--no-llm` for the free retrieval metrics. Results committed to `backend/evals/results/`, table pasted into the README. No CI runs unless CI exists; no paid LLM calls in CI by default.
 
-Threshold calibration is part of evals: the retrieval-only pass writes `evals/results/retrieval_no_llm_scores.csv` (`dense_top1_score` column); `python -m evals.plot_tau` turns that into `evals/results/tau_separation.png` (scatter of dense top-1 cosine by `expected_status` with `TAU_LOW`/`TAU_HIGH` guide lines) — commit the plot to the README.
+Threshold calibration is part of evals: the retrieval-only pass writes `backend/evals/results/retrieval_no_llm_scores.csv` (`dense_top1_score` column); `python -m evals.plot_tau` turns that into `backend/evals/results/tau_separation.png` (scatter of dense top-1 cosine by `expected_status` with `TAU_LOW`/`TAU_HIGH` guide lines) — commit the plot to the README.
 
 **README deliverables** (all three are required, per the architecture review):
 
 1. The citation-verification limitation stated plainly: verifying citations proves no citation was *fabricated*, not that the claim is *supported* — support is measured by faithfulness in evals.
-2. The eval results table (from `evals/results/`) pasted in.
+2. The eval results table (from `backend/evals/results/`) pasted in.
 3. The `TAU_LOW`/`TAU_HIGH` calibration plot from the retrieval-only pass.
 
 ## Build order

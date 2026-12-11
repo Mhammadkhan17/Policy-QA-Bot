@@ -2,7 +2,6 @@ import json
 from pathlib import Path
 
 import pytest
-
 from evals.plot_tau import load_scores, plot
 from evals.plot_tau import main as plot_main
 from evals.run import (

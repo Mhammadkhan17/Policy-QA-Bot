@@ -3,7 +3,6 @@ from collections import Counter
 from pathlib import Path
 
 import pytest
-
 from evals.run import TYPE_COUNTS, GoldenSetError, check_type_counts, load_golden
 
 

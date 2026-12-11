@@ -1,14 +1,7 @@
-# Runtime — the deployed API needs only these (see requirements-api.txt)
-fastapi>=0.115
-uvicorn[standard]>=0.30
-pydantic-settings>=2.5
-httpx>=0.27
-qdrant-client>=1.12
-pyyaml>=6.0
-rank_bm25>=0.2.2
-langgraph>=0.2
+# Full local/CI environment: runtime + ingestion + eval/dev.
+-r requirements.txt
 
-# Ingestion only (scripts/seed.py; not imported by the chat API)
+# Ingestion only (backend/scripts/seed.py; not imported by the chat API)
 # pymupdf4llm 2.x pulls pymupdf-layout -> onnxruntime for PDF layout analysis.
 # That ONNX runtime is PyMuPDF's, not the embedding model (embeddings use Gemini's HTTP API).
 tiktoken>=0.7
