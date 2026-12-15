@@ -16,8 +16,9 @@ The included demo corpus is a fictional 11-document, 10-family policy set.
 - **Grounded answers** — every claim is tied to a source chunk, section, version, and effective date.
 - **Version-aware retrieval** — as-of queries such as “What did the Remote Work Policy say in 2023?” resolve the correct historical version.
 - **Hybrid search** — Gemini embeddings and in-memory BM25 are fused with reciprocal rank fusion.
-- **Calibrated gating** — dense-score thresholds route each question to answer, clarify, or refuse.
-- **Citation verification** — existence and number/date checks run before an answer is returned, with one repair attempt before refusal.
+- **Evidence gating** — an LLM judge over the retrieved passages routes each question to answer, clarify, or refuse; dense-score thresholds remain as a fallback.
+- **Citation verification** — existence, number/date, named-document coverage, and question-scope checks run before an answer is returned, with one repair attempt before refusal.
+- **Scope-aware answers** — context and claims are narrowed to the policy the question names, so unrelated policies are not cited; comparison and conflict questions keep every relevant policy.
 - **Stateless server** — chat history stays in the browser (`localStorage`); nothing is persisted server-side.
 
 ## Demo queries
@@ -39,7 +40,7 @@ flowchart LR
   API -->|answer + citations| UI
 ```
 
-The LangGraph pipeline validates input, rewrites follow-up questions, retrieves and grades candidates, assembles a delimited context window, generates structured claims, and verifies citations. Weak retrieval becomes a clarification or a fixed refusal rather than an ungrounded answer.
+The LangGraph pipeline validates input, rewrites follow-up questions, retrieves candidates, and asks an LLM judge whether the passages answer the question, need clarification, or should be refused. It then trims context to the named policy unless the question compares policies, generates structured claims, and verifies citations. Weak or missing evidence becomes a clarification or a fixed refusal rather than an ungrounded answer.
 
 Full design: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) · terminology: [`docs/GLOSSARY.md`](docs/GLOSSARY.md) · decisions: [`docs/adr/`](docs/adr/)
 
@@ -111,9 +112,9 @@ curl -s localhost:8000/api/chat \
 | `QDRANT_COLLECTION` | `policy_chunks` | Collection name |
 | `EMBEDDING_MODEL` | `gemini-embedding-001` | Embedding model |
 | `GENERATION_MODEL` | `gemini-3.5-flash-lite` | Generation model |
-| `TAU_LOW` | `0.31` | Lower relevance threshold; below it the bot refuses |
-| `TAU_HIGH` | `0.45` | Upper relevance threshold; at or above it the bot answers |
-| `AMBIGUITY_DELTA` | `0.05` | Score gap used to detect ambiguous questions |
+| `TAU_LOW` | `0.31` | Fallback lower threshold, used only when the LLM judge is unavailable |
+| `TAU_HIGH` | `0.45` | Fallback upper threshold, used only when the LLM judge is unavailable |
+| `AMBIGUITY_DELTA` | `0.05` | Fallback family-score gap used to detect ambiguous questions |
 | `DEMO_PAUSED` | `0` | Set to `1` to return a 503 from `/api/chat` |
 
 ## Evaluation
@@ -136,13 +137,13 @@ Top-1 dense cosine by expected status:
 
 | Status | n | Mean | Min | Max |
 |---|---|---|---|---|
-| answered | 35 | 0.475 | 0.311 | 0.627 |
-| refused | 9 | 0.257 | 0.128 | 0.412 |
-| clarify | 5 | 0.371 | 0.265 | 0.466 |
+| answered | 35 | 0.721 | 0.615 | 0.820 |
+| refused | 9 | 0.620 | 0.544 | 0.716 |
+| clarify | 5 | 0.665 | 0.616 | 0.714 |
 
-Calibrated thresholds: `TAU_LOW=0.31`, `TAU_HIGH=0.45`. The answerable minimum of 0.311 clears the refusal cluster; two refusal outliers overlap the answer range.
+The clusters overlap, so dense-score thresholds cannot separate answered from refused or clarify. `TAU_LOW=0.31` and `TAU_HIGH=0.45` are retained only for the fallback grader used when the LLM judge is unavailable. (`v06` has no retrieval row because its as-of date predates every version.)
 
-![TAU_LOW / TAU_HIGH calibration](backend/evals/results/tau_separation.png)
+![Dense top-1 distribution and fallback thresholds](backend/evals/results/tau_separation.png)
 
 ### End-to-end chat
 

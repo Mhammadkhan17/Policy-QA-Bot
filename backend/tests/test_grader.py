@@ -1,4 +1,4 @@
-from services.grader import Grade, family_best_scores, grade_relevance
+from services.grader import Grade, family_best_scores, grade_relevance, grade_with_llm
 from services.retrieval import RetrievedChunk
 
 DOCS = [
@@ -87,3 +87,82 @@ def test_grade_is_frozen():
         raised = True
     assert raised
     assert isinstance(grade, Grade)
+
+
+class FakeGateLLM:
+    def __init__(self, response: str) -> None:
+        self.response = response
+        self.calls: list[list[dict]] = []
+
+    def chat(self, messages: list[dict], *, temperature: float = 0.0) -> str:
+        self.calls.append(messages)
+        return self.response
+
+
+def _gate(decision: str, *, family_scores=None):
+    hits = [
+        RetrievedChunk(
+            "remote#000",
+            "remote_v2",
+            "remote-work",
+            "1. Scope",
+            0.6,
+            {"title": "Remote Work Policy", "text": "Employees may work remotely."},
+        )
+    ]
+    llm = FakeGateLLM(f'{{"decision": "{decision}", "reason": "test"}}')
+    grade = grade_with_llm(
+        llm,
+        question="can I work remotely?",
+        hits=hits,
+        family_scores=family_scores or [("remote-work", 0.6)],
+        delta=DELTA,
+    )
+    assert len(llm.calls) == 1
+    return grade
+
+
+def test_llm_gate_answers():
+    assert _gate("answer").status == "good"
+
+
+def test_llm_gate_refuses():
+    assert _gate("refuse").status == "nothing"
+
+
+def test_llm_gate_clarifies_with_close_families():
+    grade = _gate(
+        "clarify",
+        family_scores=[("remote-work", 0.60), ("annual-leave", 0.57)],
+    )
+    assert grade.status == "ambiguous"
+    assert set(grade.close_families) == {"remote-work", "annual-leave"}
+
+
+def test_llm_gate_no_hits_refuses_without_calling_llm():
+    llm = FakeGateLLM('{"decision": "answer"}')
+    grade = grade_with_llm(
+        llm,
+        question="q",
+        hits=[],
+        family_scores=[],
+        delta=DELTA,
+    )
+    assert grade.status == "nothing"
+    assert llm.calls == []
+
+
+def test_llm_gate_rejects_unknown_decision():
+    llm = FakeGateLLM('{"decision": "maybe"}')
+    try:
+        grade_with_llm(
+            llm,
+            question="q",
+            hits=[RetrievedChunk("a#0", "a", "remote-work", "1", 0.6, {"text": "x"})],
+            family_scores=[],
+            delta=DELTA,
+        )
+        raised = False
+    except ValueError:
+        raised = True
+    assert raised

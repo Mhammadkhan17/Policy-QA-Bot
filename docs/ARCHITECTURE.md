@@ -17,20 +17,20 @@ FastAPI (Vercel)
   • LangGraph conditional graph
   │
   ├─► Qdrant (Cloud free tier)   policy_chunks
-  │      dense (Nemotron embed via OpenRouter) + BM25 sparse → separate queries,
-  │      fused in Python (RRF) so raw cosine survives for gating
+  │      dense (Gemini embed) + BM25 sparse → separate queries,
+  │      fused in Python (RRF) so raw cosine survives for the fallback gate
   │      version filter: doc_id IN valid_ids (in-memory manifest)
   │
-  └─► OpenRouter (embeddings + generation, via config; credit limit set on the key)
+  └─► Gemini API (embeddings + generation, via config)
 
 GET /api/health  ──cheap Qdrant call──►  Qdrant   (keep-alive target)
 
 Developer laptop
-  backend/scripts/seed.py  ──parse/chunk/batch-embed via OpenRouter──►  Qdrant
+  backend/scripts/seed.py  ──parse/chunk/batch-embed via Gemini──►  Qdrant
   backend/data/sample_policies/ + manifest.yaml  (fictional MD/DOCX/PDF, in-repo)
 ```
 
-Frontend never talks to Qdrant or OpenRouter directly — only through FastAPI.
+Frontend never talks to Qdrant or Gemini directly — only through FastAPI.
 
 ## LangGraph flow (conditional)
 
@@ -44,16 +44,17 @@ START
                           #   RRF fused in Python (rank_bm25; docker-compose pins Qdrant
                           #   v1.14.0 < 1.20 so no native full-text BM25 `text` query);
                           #   filter doc_id IN valid_ids from manifest version resolution
-  → grade_relevance       # score-based, NO LLM — gates on raw top-1 dense cosine:
-        ├─ good (≥ TAU_HIGH)      → assemble_context → generate → verify_citations → END
-        ├─ weak (< TAU_HIGH)      → broaden_query → hybrid_retrieve (one retry) → grade again
+  → grade_relevance       # primary: LLM judge over top-5 passages:
+        ├─ good                   → assemble_context → generate → verify_citations → END
         ├─ ambiguous              → clarify (status=clarify, no answer) → END
-        └─ nothing (< TAU_LOW)    → refusal (fixed string, no LLM call) → END
+        ├─ nothing                → refusal (fixed string) → END
+        └─ weak (fallback only)   → broaden_query → hybrid_retrieve (one retry) → grade again
 ```
 
-- **`broaden_query` (no LLM):** drop the section filter, raise k from 5 to 10, search on the original (unrewritten) question, then re-grade.
-- **Ambiguity detection (no LLM):** among top-5, `close = {family_id where top1.score − score < DELTA and score ≥ TAU_LOW}`; if `len(close) ≥ 2` and the question has no section ref and names no family → clarify. `clarify_question` is a template built from the close families' titles. `DELTA` is `settings.ambiguity_delta` (default `0.05`) in `backend/api/core/config.py`; implemented in `backend/api/services/grader.py` (`grade_relevance`), with as-of/section extraction in `backend/api/services/query.py`.
-- **Threshold calibration:** run the golden set in retrieval-only mode (no LLM, free), collect top-1 dense scores for answerable vs unanswerable questions, pick `TAU_LOW`/`TAU_HIGH` at the separation point, store them in config, commit the score plot to the README.
+- **Relevance gate (primary):** `grade_with_llm` sends the question and top-5 full chunk texts (up to 2000 chars each) to the generation model with a JSON-only prompt. The judge returns `answer`, `clarify`, or `refuse`; `clarify` maps to `ambiguous` plus the close Document Families. A concrete scenario or amount can still be answered when several policies apply or when a general cap and a more specific cap overlap.
+- **Fallback gate:** if the LLM is unavailable, errors, or returns invalid JSON, `grade_relevance` uses raw top-1 dense cosine plus family scores. It can emit `weak`, which triggers the one-time `broaden_query` retry. In fallback ambiguity detection, `close = {family_id where top1.score − score < DELTA and score ≥ TAU_LOW}`; if `len(close) ≥ 2` and the question has no section ref and names no family → clarify. `DELTA` is `settings.ambiguity_delta` (default `0.05`). As-of and section extraction live in `backend/api/services/query.py`.
+- **`broaden_query` (no LLM):** drop the section filter, raise k from 5 to 10, search on the original (unrewritten) question, then re-grade. This path is reachable only through the fallback grader.
+- **Threshold calibration:** run the golden set in retrieval-only mode (no LLM, free), collect top-1 dense scores, and plot them. Current Gemini score ranges overlap across answered/refused/clarify, so `TAU_LOW`/`TAU_HIGH` are fallback-only; the plot documents the overlap and the fallback lines.
 
 ### State schema
 
@@ -62,15 +63,18 @@ START
 ### Guardrails (four layers, each maps to a branch or a test)
 
 1. **Input limits** — question ≤ 500 chars, control characters stripped (`validate_input`).
-2. **Relevance threshold** — raw dense cosine pre-fusion; `TAU_LOW`/`TAU_HIGH` calibrated on the golden set (score-based, no LLM).
+2. **Relevance gate** — an LLM judge over the retrieved passages decides answer / clarify / refuse; the deterministic dense-score grader is the fallback when the judge is unavailable.
 3. **Grounded prompt** — context is delimited data, model has no tools; history is untrusted user text used only in `rewrite_query`.
-4. **Citation check** — structured output + three cheap verifications before any answer is returned (buffered, not streamed).
+4. **Citation check** — structured output + question-scope filtering + three cheap verifications before any answer is returned (buffered, not streamed).
 
 Citation verification (code, no LLM):
 
 - **Structured output.** Context blocks numbered `[1]..[k]` per request; the model must return JSON `{"claims":[{"text": "...", "cite":[1,2]}]}` with small integers only. The server maps indices to `chunk_id`; any claim with an empty `cite` fails coverage.
+- **Section-aware blocks.** Chunks may bundle several sections to meet token bounds, so `build_context_blocks` splits each chunk at its embedded breadcrumbs. Citations then carry the section that actually contains the fact, not just the chunk's first section.
+- **Question-scope filter.** Before generation, `select_context_blocks` trims context to the named policy unless the question compares policies; before verification, `select_claims` drops volunteered scope/conflict claims. Conflict questions keep every policy plus the conflict rule; single-policy questions keep only the named policy.
 - **Existence check.** Every cited index ∈ `1..k`.
-- **Number/date check.** Every number in a claim must appear in its cited text (high-precision guard against "20 days" vs "15 days").
+- **Number/date check.** Every number in a claim must appear in its cited text, the block header metadata (title/version/effective date), or the user's question (high-precision guard against "20 days" vs "15 days").
+- **Named-document coverage.** If a claim names a policy document, at least one cited block must come from that document.
 - **On failure:** regenerate once with the failure reason appended to the prompt; if it fails again, return the fixed refusal. Never ship an unverified answer.
 
 Honest limitation (state plainly in README): verifying citations proves no citation was *fabricated* — it does not prove the claim is *supported*. Support is measured offline as faithfulness via an LLM judge on the golden set.
@@ -79,7 +83,7 @@ Honest limitation (state plainly in README): verifying citations proves no citat
 
 - **Collection:** `policy_chunks` (single shared collection; Qdrant kept deliberately — payload filtering + recognizable resume signal; in-memory `numpy` + `rank_bm25` noted as the zero-infra alternative in Risks).
 - **Version resolution (in memory, not in Qdrant):** `manifest.yaml` loaded once at startup; per request compute `valid_doc_ids(manifest, as_of)` — for each family pick the version with the newest `effective_date ≤ as_of` (default `as_of = today`). Filter with `doc_id IN valid_ids`. If `as_of` predates a family's first version, that family drops out and the question lands in refusal. No `status` field exists anywhere.
-- **Hybrid:** dense `nvidia/nemotron-3.5-embed-8b:free` via OpenRouter `/api/v1/embeddings` (32k-token window, 4096-dim vectors — ~1000 chunks × 4096 dims ≈ 16 MB, fine untruncated; `dimensions` truncation only if OpenRouter passes it through) + BM25 via **`rank_bm25` in memory** over the collection's payload rows (`HybridRetriever.from_collection` loads once per process). Chosen over fastembed sparse vectors because (a) the docker-compose image pins `qdrant/qdrant:v1.14.0` (< 1.20, no native full-text `text`-query BM25 scoring) and (b) at MVP corpus size (~25 chunks) an in-memory index needs no re-seed. Qdrant's native full-text index remains a *match filter*, not a ranker. Dense and BM25 are run as separate candidate lists and fused in Python (RRF, k=60, per `chunk_id`) so the raw cosine score of the top dense hit survives (`HybridResult.dense_top1`) for relevance gating; section refs re-order the fused list post-fusion without touching the grade.
+- **Hybrid:** dense `gemini-embedding-001` via Gemini's OpenAI-compatible `/embeddings` endpoint (3072-dim vectors) + BM25 via **`rank_bm25` in memory** over the collection's payload rows (`HybridRetriever.from_collection` loads once per process). Chosen over fastembed sparse vectors because (a) the docker-compose image pins `qdrant/qdrant:v1.14.0` (< 1.20, no native full-text `text`-query BM25 scoring) and (b) at MVP corpus size (~25 chunks) an in-memory index needs no re-seed. Qdrant's native full-text index remains a *match filter*, not a ranker. Dense and BM25 are run as separate candidate lists and fused in Python (RRF, k=60, per `chunk_id`) so the raw cosine score of the top dense hit survives (`HybridResult.dense_top1`) for the fallback gate; section refs re-order the fused list post-fusion without touching the grade.
 - **As-of extraction:** regex + date parser for phrases like "in 2023" / "as of March 1"; call the LLM only when date words are present and regex fails.
 - **Payload per chunk:**
 
@@ -94,16 +98,16 @@ department, section, page?, text
 
 ## Chunking
 
-Structure-aware split on Markdown headers / numbered sections. Target **~300–350 tokens** (kept from the review for context budget and coherent retrieval units; the embedding model's 32k window is not the binding constraint). `seed.py` checks chunk token counts against the target and fails loudly on outliers. Headings + article numbers prepended to each chunk.
+Structure-aware split on Markdown headers / numbered sections. Target **~300–350 tokens** (kept for context budget and coherent retrieval units). `seed.py` checks chunk token counts against the target and fails loudly on outliers. Headings + article numbers prepended to each chunk.
 
-**Query/document asymmetry:** the Nemotron model has a `query`/`passage` mode distinction (NIM docs: wrong mode causes large retrieval drops). Pass `input_type` through if OpenRouter's embeddings API accepts it; otherwise fall back to a query-prefix instruction (the old bge-style prefix). Verify against OpenRouter's embeddings docs at implementation time — thresholds are calibrated on the golden set either way.
+**Query/document asymmetry:** `EmbeddingClient` sends documents and queries through the same Gemini embedding model; no separate `input_type` is passed.
 
 ## Models
 
 | Role | Choice | Notes |
 |---|---|---|
-| Embeddings | `nvidia/nemotron-3.5-embed-8b:free` via OpenRouter `/api/v1/embeddings` (32k window, 4096-dim, $0 but rate-limited) | ADR-0007; same model for seed + query; batch many texts per request when seeding; `input_type` query/passage if supported, else query prefix (see Chunking) |
-| Generation | OpenRouter (configurable model, e.g. gpt-4o-mini class) | single provider, no failover; credit limit set on the key |
+| Embeddings | `gemini-embedding-001` via Gemini `/embeddings` (3072-dim) | same model for seed + query; batch many texts per request when seeding |
+| Generation | Gemini `gemini-3.5-flash-lite` | single provider, no failover |
 | Tracing | LangSmith — **deferred** | LangGraph runs without it |
 
 ### LLM calls per request (target)
@@ -112,12 +116,12 @@ Structure-aware split on Markdown headers / numbered sections. Target **~300–3
 |---|---|
 | validate | code |
 | rewrite | LLM only if history exists *and* the question looks like a follow-up; section refs via regex |
-| grade | score-based, no LLM |
+| grade | 1 LLM call (primary); score fallback when unavailable |
 | clarify | template from family titles, no LLM |
 | generate | 1 LLM call |
 | verify | code |
 
-First-turn question = **1 LLM call**; follow-up = **2**. Every request also makes **1 embedding call** to OpenRouter `/embeddings` (batched inputs supported; free-tier cap applies — 20 req/min and 50 req/day on a fresh key, shared across all `:free` models, UTC reset).
+First-turn question = **2 LLM calls** (grade + generate); follow-up = **3**. Every request also makes **1 embedding call** to Gemini `/embeddings`.
 
 ### Context budget
 
@@ -142,7 +146,7 @@ POST /api/chat
 403 reserved (unused in MVP)
 429 only when the upstream provider rate-limits (no app-level per-IP limiting —
     unreliable on serverless and skipped for MVP)
-503 upstream (OpenRouter/Qdrant) failure, or DEMO_PAUSED=1 (polite maintenance pause)
+503 upstream (Gemini/Qdrant) failure, or DEMO_PAUSED=1 (polite maintenance pause)
 
 GET /api/health  → 200 { status: ok|paused|degraded, demo_paused, qdrant: ok|error }
                   (cheap Qdrant get_collections round-trip — keep-alive target;
@@ -226,26 +230,26 @@ Metrics: **recall@5** (retrieval-only, free), **citation precision**, **refusal 
 
 **Run mode (settled):** local `python -m evals.run`, plus `--no-llm` for the free retrieval metrics. Results committed to `backend/evals/results/`, table pasted into the README. No CI runs unless CI exists; no paid LLM calls in CI by default.
 
-Threshold calibration is part of evals: the retrieval-only pass writes `backend/evals/results/retrieval_no_llm_scores.csv` (`dense_top1_score` column); `python -m evals.plot_tau` turns that into `backend/evals/results/tau_separation.png` (scatter of dense top-1 cosine by `expected_status` with `TAU_LOW`/`TAU_HIGH` guide lines) — commit the plot to the README.
+Threshold calibration is part of evals: the retrieval-only pass writes `backend/evals/results/retrieval_no_llm_scores.csv` (`dense_top1_score` column); `python -m evals.plot_tau` turns that into `backend/evals/results/tau_separation.png` (scatter of dense top-1 cosine by `expected_status` with `TAU_LOW`/`TAU_HIGH` guide lines) — commit the plot to the README. Because the current Gemini clusters overlap, the plot documents why the LLM judge is primary and the thresholds are fallback-only.
 
 **README deliverables** (all three are required, per the architecture review):
 
 1. The citation-verification limitation stated plainly: verifying citations proves no citation was *fabricated*, not that the claim is *supported* — support is measured by faithfulness in evals.
 2. The eval results table (from `backend/evals/results/`) pasted in.
-3. The `TAU_LOW`/`TAU_HIGH` calibration plot from the retrieval-only pass.
+3. The dense top-1 plot with the fallback `TAU_LOW`/`TAU_HIGH` lines from the retrieval-only pass.
 
 ## Build order
 
 1. Write the corpus + manifest, then the golden set.
-2. `seed.py`: chunk (~300–350 tokens), batch-embed via OpenRouter `/embeddings` (array inputs), upsert.
-3. Retrieval with manifest version resolution; calibrate thresholds (retrieval-only evals).
+2. `seed.py`: chunk (~300–350 tokens), batch-embed via Gemini `/embeddings` (array inputs), upsert.
+3. Retrieval with manifest version resolution; calibrate fallback thresholds (retrieval-only evals).
 4. Graph with the four guardrail layers.
 5. Evals end-to-end; put the numbers in the README.
 
 ## Operational protection
 
 - **Keep-alive:** Qdrant Cloud free clusters suspend after ~1 week idle and delete after ~4 weeks — a `/api/health` endpoint plus a GitHub Actions cron hitting it every 3–4 days keeps the demo alive; `seed.py --recreate` makes a deleted cluster a two-minute rebuild.
-- **Spend:** credit limit set on the OpenRouter key itself (not just reactive rotation); input ≤ 500 chars and `max_tokens=500` caps; `DEMO_PAUSED=1` env var makes `/api/chat` return a polite 503. No in-memory per-IP rate limiting (unreliable on serverless). Embeddings are $0 (`:free` model) but share the free-tier **rate limits** — 20 req/min and 50 req/day on a fresh key (1000 req/day after ≥10 credits purchased; shared across all `:free` models, UTC reset; 429s carry `X-RateLimit-*` headers, current usage via `GET /api/v1/key`). Batch embedding inputs and handle 429s with backoff (failed attempts count toward the cap); if the cap bites, switch the config to a paid embedding slug.
+- **Spend:** Gemini API quota/billing caps on the key; input ≤ 500 chars and `max_tokens=500` caps; `DEMO_PAUSED=1` env var makes `/api/chat` return a polite 503. No in-memory per-IP rate limiting (unreliable on serverless). Embeddings are batched during seeding and one call per request; handle 429s with backoff, and raise quota or switch the configured model if it bites.
 
 ## Deferred (considered, not building)
 
@@ -261,7 +265,7 @@ Threshold calibration is part of evals: the retrieval-only pass writes `backend/
 ## Risks
 
 - **Free tiers go idle:** Qdrant Cloud suspend/delete on inactivity → keep-alive cron + idempotent seed (Operational protection).
-- **No auth:** OpenRouter key abuse → credit limit on the key + caps; rotate as last resort (ADR-0002).
-- **Free-tier rate limits on embeddings:** `:free` OpenRouter models are capped at 20 req/min and 50 req/day (1000/day once ≥10 credits are purchased), shared across all `:free` models, and can 429 under seeding or chat load → batch inputs into array requests, back off on 429, keep the golden-set `--no-llm` pass in mind (it still needs query embeddings). Fallback: paid embedding slug in config (no code change). Cold-start concern from the old ONNX plan is gone — nothing heavy ships in the Vercel bundle; perceived latency still argues against streaming (hence the "searching policies…" state).
+- **No auth:** Gemini key abuse → quota/billing caps on the key; rotate as last resort (ADR-0002).
+- **Gemini quota limits:** embeddings and generation can 429 under seeding or chat load → batch embedding inputs, back off on 429, and monitor quota (the golden-set `--no-llm` pass still needs query embeddings). Fallback: raise quota or switch the configured model (no code change). Cold-start concern from the old ONNX plan is gone — nothing heavy ships in the Vercel bundle; perceived latency still argues against streaming (hence the "searching policies…" state).
 - **Qdrant vs in-memory:** with a few hundred chunks, `numpy` + `rank_bm25` would work; Qdrant is kept deliberately (payload filtering, resume signal) — revisit only if the free tier becomes a liability.
 - **Anonymous history** is unauthenticated-by-design; PII in questions is the user's responsibility.

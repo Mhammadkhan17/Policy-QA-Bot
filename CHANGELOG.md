@@ -9,6 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- LLM relevance gate: `grade_with_llm` sends the question and top-5 passage texts to Gemini and routes to answer, clarify, or refuse; the dense-score grader remains as a fallback when the judge is unavailable or returns invalid JSON.
+- Scope-aware citation filtering: `select_context_blocks` narrows context to the named Document Family unless the question compares policies, and `select_claims` drops volunteered scope/conflict claims. Comparison and conflict questions keep every relevant policy.
+- Section-aware context blocks: `build_context_blocks` splits chunks at embedded breadcrumbs so citations point at the section containing the fact, not just the chunk's first section.
+- Citation verification now checks named-document coverage (a claim naming a policy must cite that document) and accepts numbers repeated from block headers or the user's question.
+- Eval faithfulness judge ignores instruction-following embedded in the question and scores factual support only.
+
 - Monorepo layout: `frontend/` (Next.js) and `backend/` (FastAPI, corpus, scripts, tests, evals). Root `vercel.json` now declares Vercel Services (`frontend/` and `backend/` at `api.index:app`) with `/api/*` rewrites; runtime deps live in `backend/requirements.txt`, full dev/ingestion/eval deps in `backend/requirements-dev.txt`; `.github/workflows/ci.yml` runs backend `ruff` + `pytest` and frontend `npm test` + `npm run build`.
 - Planning docs covering goals, architecture, LangGraph flow, and target project structure.
 - Architecture review adoption (`docs/ARCHITECTURE.md`, ADRs 0002/0003/0005 amended): `bge-small-en-v1.5` embeddings with tokenizer-checked ~300–350-token chunks, manifest-based version resolution, raw-cosine relevance thresholds, structured citation verification, corpus + golden-set specs, context budget, and operational keep-alive/spend protection.
@@ -26,6 +32,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- `TAU_LOW`, `TAU_HIGH`, and `AMBIGUITY_DELTA` now apply only to the fallback grader; the LLM gate is the primary relevance decision.
+- Embeddings and generation use Gemini (`gemini-embedding-001`, `gemini-3.5-flash-lite`) instead of OpenRouter.
+- A first-turn question now makes two LLM calls (grade + generate); follow-ups make three.
 - Eval run mode settled: local `python -m evals.run` (with `--no-llm` for free retrieval metrics), results committed to `evals/results/`.
 - `.env.example` thresholds updated to calibrated values (`TAU_LOW=0.31`).
 - MinerU demoted to PDF fallback; `pymupdf4llm` handles authored PDFs.

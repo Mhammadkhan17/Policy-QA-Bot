@@ -45,6 +45,14 @@ def seeded_client():
         _point(2, _unit(0.0, 1.0), "b#000", "doc-b", "2. Two", "shared term beta"),
         _point(3, _unit(0.7, 0.7), "c#000", "doc-c", "3. Three", "gamma"),
         _point(4, _unit(0.9, 0.1), "a#001", "doc-a", "Article 6 — Receipts", "shared term receipts"),
+        _point(
+            5,
+            _unit(0.1, 0.1, 0.9),
+            "d#000",
+            "doc-d",
+            "Article 4 — Meals",
+            "Doc D > Article 4 — Meals\n\nshared term\n\nDoc D > Article 6 — Receipts\n\nreceipts",
+        ),
     ]
     client.upsert(collection_name=COLLECTION, points=points, wait=True)
     return client
@@ -163,6 +171,13 @@ def test_hybrid_section_ref_boosts_matching_chunks(retriever):
     boosted = retriever.search("shared term", valid_ids={"doc-a", "doc-b"}, k=2, section_ref=("article", "6"))
     assert boosted.hits[0].section == "Article 6 — Receipts"
     assert without.hits[0].section != "Article 6 — Receipts"
+
+
+def test_hybrid_section_ref_matches_embedded_breadcrumb(retriever):
+    result = retriever.search(
+        "shared term", valid_ids={"doc-d"}, k=2, section_ref=("article", "6")
+    )
+    assert result.hits[0].chunk_id == "d#000"
 
 
 def test_hybrid_empty_valid_ids_returns_nothing(retriever):

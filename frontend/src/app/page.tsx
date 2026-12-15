@@ -420,7 +420,7 @@ export default function HomePage() {
                                 <div className="flex flex-col gap-2">
                                   {citations.map((citation) => (
                                     <div
-                                      key={citation.chunk_id}
+                                      key={`${citation.chunk_id}:${citation.section}`}
                                       className="border border-border bg-card px-3 py-2"
                                     >
                                       <div className="flex items-baseline justify-between gap-3">

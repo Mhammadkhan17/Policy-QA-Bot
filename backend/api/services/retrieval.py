@@ -98,6 +98,15 @@ def search_dense(
     ]
 
 
+def _matches_section_ref(hit: HybridHit, section_ref: tuple[str, str] | None) -> bool:
+    if section_matches(hit.section, section_ref):
+        return True
+    if section_ref is None:
+        return False
+    text = str((hit.payload or {}).get("text", "") or "")
+    return any(section_matches(line, section_ref) for line in text.splitlines() if " > " in line)
+
+
 def rrf_fuse(candidates: list[list[str]], k: int = RRF_K) -> tuple[list[str], dict[str, float]]:
     """Reciprocal-Rank-Fusion over chunk-id lists (best rank first each).
 
@@ -233,8 +242,8 @@ class HybridRetriever:
         ]
 
         if section_ref is not None:
-            matching = [h for h in hits if section_matches(h.section, section_ref)]
-            rest = [h for h in hits if not section_matches(h.section, section_ref)]
+            matching = [h for h in hits if _matches_section_ref(h, section_ref)]
+            rest = [h for h in hits if not _matches_section_ref(h, section_ref)]
             hits = matching + rest
 
         return HybridResult(

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 from dataclasses import dataclass, field
 from datetime import date
 
@@ -192,6 +193,111 @@ def test_good_path_answers_with_citations(manifest) -> None:
     assert state["status"] == "answered"
     assert state["answer"]
     assert state["citations"]
+
+
+def test_llm_gate_refusal_skips_generation(manifest) -> None:
+    llm = FakeLLM([json.dumps({"decision": "refuse", "reason": "not in context"})])
+    deps = make_deps(manifest, FakeRetriever(dense_top1=0.6), llm=llm)
+    state = invoke_chat(deps, "what is the stock option schedule?")
+    assert state["status"] == "refused"
+    assert state["answer"] == REFUSAL_TEXT
+    assert len(llm.calls) == 1
+
+
+def test_generate_drops_volunteered_other_policy_claims(manifest) -> None:
+    hits = [
+        HybridHit(
+            chunk_id="travel#001",
+            doc_id="travel_v1",
+            family_id="travel",
+            section="5. Meals while traveling",
+            score=0.6,
+            dense_score=0.4,
+            payload={
+                "chunk_id": "travel#001",
+                "doc_id": "travel_v1",
+                "family_id": "travel",
+                "title": "Travel Policy",
+                "version": 1,
+                "effective_date": "2023-09-01",
+                "section": "5. Meals while traveling",
+                "page": None,
+                "text": "The daily meal allowance is 60.",
+            },
+        ),
+        HybridHit(
+            chunk_id="expenses#004",
+            doc_id="expenses_v1",
+            family_id="expenses",
+            section="Article 4 — Meals",
+            score=0.59,
+            dense_score=0.39,
+            payload={
+                "chunk_id": "expenses#004",
+                "doc_id": "expenses_v1",
+                "family_id": "expenses",
+                "title": "Expense Reimbursement Policy",
+                "version": 1,
+                "effective_date": "2024-08-01",
+                "section": "Article 4 — Meals",
+                "page": None,
+                "text": "The daily meal allowance is 75.",
+            },
+        ),
+    ]
+    generation = json.dumps(
+        {"claims": [{"text": "The Travel Policy daily meal allowance is 60.", "cite": [1]}]}
+    )
+    llm = FakeLLM(
+        [
+            json.dumps({"decision": "answer", "reason": "supported"}),
+            generation,
+        ]
+    )
+    retriever = FakeRetriever(dense_top1=0.6, families=[("travel", 0.6)], hits=hits)
+    deps = make_deps(manifest, retriever, llm=llm)
+    state = invoke_chat(deps, "What is the daily meal allowance while traveling overnight on business?")
+    assert state["status"] == "answered"
+    assert [(c["doc_title"], c["section"]) for c in state["citations"]] == [
+        ("Travel Policy", "5. Meals while traveling")
+    ]
+    assert "Expense Reimbursement Policy" not in llm.calls[1][1]["content"]
+
+
+def test_llm_gate_answer_then_generates(manifest) -> None:
+    llm = FakeLLM(
+        [
+            json.dumps({"decision": "answer", "reason": "supported"}),
+            json_claims("Employees may work remotely with manager approval.", [1]),
+        ]
+    )
+    deps = make_deps(manifest, FakeRetriever(dense_top1=0.6), llm=llm)
+    state = invoke_chat(deps, "Remote Work Policy: can I work remotely?")
+    assert state["status"] == "answered"
+    assert state["answer"]
+    assert len(llm.calls) == 2
+
+
+def test_llm_gate_clarify_skips_generation(manifest) -> None:
+    llm = FakeLLM([json.dumps({"decision": "clarify", "reason": "ambiguous"})])
+    deps = make_deps(manifest, FakeRetriever(dense_top1=0.6), llm=llm)
+    state = invoke_chat(deps, "how much leave do I get?")
+    assert state["status"] == "clarify"
+    assert state["clarify_question"]
+    assert len(llm.calls) == 1
+
+
+def test_invalid_gate_response_falls_back_to_scores(manifest) -> None:
+    llm = FakeLLM(
+        [
+            "not json",
+            json_claims("Employees may work remotely with manager approval.", [1]),
+        ]
+    )
+    deps = make_deps(manifest, FakeRetriever(dense_top1=0.6), llm=llm)
+    state = invoke_chat(deps, "Remote Work Policy: can I work remotely?")
+    assert state["status"] == "answered"
+    assert len(llm.calls) == 2
 
 
 def test_as_of_filters_manifest(manifest) -> None:

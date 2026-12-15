@@ -28,12 +28,16 @@ _Avoid_: historical query, time travel
 A reference from an answer claim to the Chunk(s) it came from (`chunk_id`, title, version, effective date, section, nullable page), emitted as structured `cite` indices and verified (existence + number/date checks) before display. Verification proves no fabricated citation; claim support is measured separately as faithfulness in evals.
 _Avoid_: source, reference, footnote
 
+**Relevance Gate**:
+The decision point after retrieval that routes a question to answered, refused, or clarify. The primary implementation is an LLM judge over the top-5 full chunk texts; it returns `answer`, `refuse`, or `clarify` as JSON. The deterministic dense-score grader (`TAU_LOW`, `TAU_HIGH`, `AMBIGUITY_DELTA`) is used only when the judge is unavailable or returns invalid output.
+_Avoid_: threshold gate, score gate (those describe only the fallback)
+
 **Refusal**:
-The fixed response "I don't have that information in the current policies" when the raw top-1 dense cosine score falls below `TAU_LOW`. No LLM call is made for this path.
+The fixed response "I don't have that information in the current policies" when the Relevance Gate decides the passages do not contain the requested fact or the question is a prompt attack. The fallback grader refuses when the raw top-1 dense cosine is below `TAU_LOW`.
 _Avoid_: fallback, empty answer, "I don't know" branch
 
 **Clarify**:
-A status where the question is ambiguous — top results span ≥2 Document Families within `DELTA` of each other with no section ref and no family named (e.g. "leave policy"); the bot asks a template follow-up built from family titles instead of answering. No LLM call.
+A status where the question is ambiguous — the Relevance Gate finds relevant material for more than one Document Family and no concrete scenario, amount, or fact identifies the intended one (e.g. "how much leave do I get?"). The bot asks a template follow-up built from family titles instead of answering.
 _Avoid_: clarification question (use as the message type only)
 
 **Session**:
@@ -49,5 +53,5 @@ Removed. Ingestion is a manual script, so runtime lifecycle states (`pending`, `
 _Avoid_: state, phase
 
 **Access Pin**:
-Removed. No authentication or pin exists; abuse mitigation is rotating the OpenRouter API key.
+Removed. No authentication or pin exists; abuse mitigation is rotating the Gemini API key.
 _Avoid_: password, invite code, token (for users)

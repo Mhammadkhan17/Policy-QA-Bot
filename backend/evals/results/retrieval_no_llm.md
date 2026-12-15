@@ -10,7 +10,7 @@
 | section hit@5 | 0.338 |
 | strict all-required-docs@5 | 0.971 |
 
-Top-1 dense cosine by expected status (calibration input for TAU_LOW/TAU_HIGH):
+Top-1 dense cosine by expected status (fallback calibration input for TAU_LOW/TAU_HIGH):
 
 | Status | n | mean | min | max |
 |---|---|---|---|---|

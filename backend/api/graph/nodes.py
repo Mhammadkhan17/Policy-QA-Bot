@@ -9,7 +9,7 @@ from services.generation import (
     build_context_blocks,
     clarify_template,
 )
-from services.grader import family_best_scores, grade_relevance
+from services.grader import family_best_scores, grade_relevance, grade_with_llm
 from services.manifest import valid_doc_ids
 from services.query import (
     extract_as_of,
@@ -152,9 +152,29 @@ def hybrid_retrieve(state: ChatState, deps=None) -> ChatState:
 
 
 def grade_relevance_node(state: ChatState, deps=None) -> dict:
+    hits = state.get("hits") or []
+    family_scores = state.get("family_scores") or []
+    llm = getattr(deps, "llm", None)
+    if llm is not None and hits:
+        try:
+            grade = grade_with_llm(
+                llm,
+                question=state.get("question") or "",
+                hits=hits,
+                family_scores=family_scores,
+                delta=getattr(deps, "ambiguity_delta", 0.05),
+            )
+        except Exception:  # noqa: BLE001 — fall back to score-based grading
+            grade = None
+        if grade is not None:
+            return {
+                "grade": grade.status,
+                "close_families": list(grade.close_families),
+            }
+
     grade = grade_relevance(
         dense_top1=state.get("dense_top1"),
-        family_scores=state.get("family_scores") or [],
+        family_scores=family_scores,
         question=state.get("question") or "",
         docs=getattr(deps, "manifest", None) or [],
         section_ref=state.get("section_ref"),
@@ -178,7 +198,10 @@ def broaden_query(state: ChatState, deps=None) -> dict:
 
 
 def assemble_context(state: ChatState, deps=None) -> dict:
-    return {"context_blocks": build_context_blocks(state.get("hits") or [])}
+    from services.generation import select_context_blocks
+
+    blocks = build_context_blocks(state.get("hits") or [])
+    return {"context_blocks": select_context_blocks(blocks, state.get("question") or "")}
 
 
 def generate(state: ChatState, deps) -> dict:
@@ -192,12 +215,18 @@ def generate(state: ChatState, deps) -> dict:
         }
     blocks = state.get("context_blocks") or []
     attempts = int(state.get("generate_attempts", 0)) + 1
-    from services.generation import build_messages, parse_claims, verify_claims
+    from services.generation import (
+        build_messages,
+        parse_claims,
+        select_claims,
+        verify_claims,
+    )
 
     try:
         raw = deps.llm.chat(build_messages(state["question"], blocks, feedback=state.get("verify_failure")))
         claims = parse_claims(raw)
-        result = verify_claims(claims, blocks)
+        claims = select_claims(claims, blocks, state["question"])
+        result = verify_claims(claims, blocks, question=state["question"])
     except Exception as exc:  # noqa: BLE001
         return {
             "generate_attempts": attempts,

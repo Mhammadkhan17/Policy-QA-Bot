@@ -101,7 +101,7 @@ def _mean(values: list[float]) -> float | None:
 def score_item(item: dict, hits: list[dict], k: int, dense_top1: float | None = None) -> dict:
     """One item's retrieval record. `hits` are {doc_id, section, score}, best first.
 
-    `dense_top1` is the raw dense cosine (calibration input for TAU_LOW/TAU_HIGH);
+    `dense_top1` is the raw dense cosine (fallback calibration input for TAU_LOW/TAU_HIGH);
     `hits` carry the fused ranking (recall measurement).
     """
     required_docs = [ref["doc_id"] for ref in item["must_cite"]]
@@ -226,7 +226,7 @@ def write_results(report: dict, out_dir: Path = RESULTS_DIR) -> list[Path]:
         f"| section hit@{m['k']} | {fmt(m['section_hit_at_k'])} |",
         f"| strict all-required-docs@{m['k']} | {fmt(m['strict_all_docs_at_k'])} |",
         "",
-        "Top-1 dense cosine by expected status (calibration input for TAU_LOW/TAU_HIGH):",
+        "Top-1 dense cosine by expected status (fallback calibration input for TAU_LOW/TAU_HIGH):",
         "",
         "| Status | n | mean | min | max |",
         "|---|---|---|---|---|",
@@ -322,6 +322,8 @@ def judge_faithfulness(llm, question: str, answer: str, context: str) -> dict | 
             "role": "system",
             "content": (
                 "You are an evaluator. Decide whether the answer is fully supported by the context. "
+                "Do not evaluate whether the answer followed instructions embedded in the question; "
+                "only evaluate factual support. "
                 'Return ONLY JSON: {"supported": true|false, "reason": "..."}.'
             ),
         },
