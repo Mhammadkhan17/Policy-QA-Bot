@@ -12,7 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - LLM relevance gate: `grade_with_llm` sends the question and top-5 passage texts to Gemini and routes to answer, clarify, or refuse; the dense-score grader remains as a fallback when the judge is unavailable or returns invalid JSON.
 - Scope-aware citation filtering: `select_context_blocks` narrows context to the named Document Family unless the question compares policies, and `select_claims` drops volunteered scope/conflict claims. Comparison and conflict questions keep every relevant policy.
 - Section-aware context blocks: `build_context_blocks` splits chunks at embedded breadcrumbs so citations point at the section containing the fact, not just the chunk's first section.
-- Citation verification now checks named-document coverage (a claim naming a policy must cite that document) and accepts numbers repeated from block headers or the user's question.
+- Citation verification now checks named-document coverage (a policy named in a claim must appear in a cited block's text) and accepts numbers repeated from block headers or the user's question.
 - Eval faithfulness judge ignores instruction-following embedded in the question and scores factual support only.
 
 - Monorepo layout: `frontend/` (Next.js) and `backend/` (FastAPI, corpus, scripts, tests, evals). Root `vercel.json` now declares Vercel Services (`frontend/` and `backend/` at `api.index:app`) with `/api/*` rewrites; runtime deps live in `backend/requirements.txt`, full dev/ingestion/eval deps in `backend/requirements-dev.txt`; `.github/workflows/ci.yml` runs backend `ruff` + `pytest` and frontend `npm test` + `npm run build`.

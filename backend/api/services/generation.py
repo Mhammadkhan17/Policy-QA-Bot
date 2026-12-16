@@ -21,8 +21,10 @@ Rules:
 - Return ONLY JSON: {{"claims":[{{"text":"...","cite":[1,2]}}]}}
 - Use small integers only (1..{max_index}).
 - Do not invent facts, numbers, dates, or policies not present in the context.
+- Name a policy only when you cite a block from that policy. If a fact comes from one document, do not attribute it to another.
 - If the context does not answer the question, return {{"claims":[]}}.
 - Be concise: answer only the question asked. Omit background, scope, and restated policy text.
+- Answer every part of the question; if it asks for both a rule and a process, include both with their blocks.
 - Do not write separate scope or effective-date claims unless the question asks about applicability, effective dates, or which policy controls.
 - Write each claim as one atomic fact. Cite only the block(s) that directly contain that fact. Do not cite related, duplicate, or background blocks.
 - Prefer the fewest citations needed. When several blocks state the same fact, cite the most specific one.
@@ -144,9 +146,15 @@ def build_messages(
 ) -> list[dict]:
     feedback_section = ""
     if feedback:
+        repair = ""
+        if "cite that document" in feedback or "no cited block contains that document" in feedback:
+            repair = (
+                "Either cite a block from the named policy or remove the policy name "
+                "from the claim. "
+            )
         feedback_section = (
             f"\nPrevious attempt was rejected: {feedback}\n"
-            "Fix the issues and return valid JSON only.\n"
+            f"{repair}Fix the issues and return valid JSON only.\n"
         )
     max_index = len(blocks)
     system = _SYSTEM_PROMPT.format(max_index=max_index)
@@ -303,19 +311,19 @@ def verify_claims(claims: list[dict], blocks: list[dict], *, question: str = "")
             if idx < 1 or idx > max_index or idx not in by_index:
                 return VerifyResult(False, None, [], f"cite index {idx} out of range 1..{max_index}")
 
-        cited_titles = {str(by_index[idx].get("title", "")).lower() for idx in indices}
+        cited_texts = [_block_text(by_index[idx]) for idx in indices]
+        cited_blob = "\n".join(cited_texts)
+        claim_text = claim["text"].lower()
         for title in {str(block.get("title", "")).lower() for block in blocks}:
-            if title and title in claim["text"].lower() and title not in cited_titles:
+            if title and title in claim_text and title not in cited_blob.lower():
                 return VerifyResult(
                     False,
                     None,
                     [],
-                    f"claim mentions {title} but does not cite that document",
+                    f"claim mentions {title} but no cited block contains that document",
                 )
 
-        cited_texts = [_block_text(by_index[idx]) for idx in indices]
         claim_numbers = _numbers(claim["text"])
-        cited_blob = "\n".join(cited_texts)
         cited_numbers = _numbers(cited_blob)
         missing = sorted(claim_numbers - cited_numbers - question_numbers)
         if missing:

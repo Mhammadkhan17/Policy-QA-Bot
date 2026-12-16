@@ -1,27 +1,37 @@
 {
-  "generated_at": "2026-11-25T13:23:31+00:00",
+  "generated_at": "2026-12-16T10:23:30+00:00",
   "mode": "chat-e2e",
   "metrics": {
-    "n_items": 5,
-    "status_accuracy": 0.8,
-    "status_match": 4,
+    "n_items": 50,
+    "status_accuracy": 1.0,
+    "status_match": 50,
     "by_expected_status": {
       "answered": {
+        "n": 35,
+        "correct": 35,
+        "accuracy": 1.0
+      },
+      "refused": {
+        "n": 10,
+        "correct": 10,
+        "accuracy": 1.0
+      },
+      "clarify": {
         "n": 5,
-        "correct": 4,
-        "accuracy": 0.8
+        "correct": 5,
+        "accuracy": 1.0
       }
     },
-    "refusal_precision": null,
-    "refusal_recall": null,
-    "refusal_tp": 0,
+    "refusal_precision": 1.0,
+    "refusal_recall": 1.0,
+    "refusal_tp": 10,
     "refusal_fp": 0,
     "refusal_fn": 0,
-    "citation_precision": 0.8,
-    "citation_required_hit": 1.0,
-    "n_citation_scored": 5,
-    "faithfulness_rate": null,
-    "n_faithfulness_scored": 0,
+    "citation_precision": 0.95,
+    "citation_required_hit": 0.9857142857142858,
+    "n_citation_scored": 35,
+    "faithfulness_rate": 0.96875,
+    "n_faithfulness_scored": 32,
     "n_errors": 0
   },
   "items": [
@@ -30,7 +40,7 @@
       "type": "answerable",
       "expected_status": "answered",
       "status": "answered",
-      "answer": "Annual leave accrues at twenty days per year for full-time employees, credited at 1.67 days per completed month of service.",
+      "answer": "Annual leave accrues at twenty days per year for full-time employees.",
       "citations": [
         {
           "chunk_id": "annual-leave#000",
@@ -51,24 +61,41 @@
         "emitted": 1,
         "matched": 1
       },
-      "faithfulness": null
+      "faithfulness": {
+        "supported": true,
+        "reason": "The context explicitly states that 'Annual leave accrues at twenty days per year for full-time employees'."
+      }
     },
     {
       "id": "a02",
       "type": "answerable",
       "expected_status": "answered",
-      "status": "clarify",
-      "answer": null,
-      "citations": [],
-      "clarify_question": "Which policy did you mean — Annual Leave Policy, Sick Leave Policy, or Parental Leave Policy?",
+      "status": "answered",
+      "answer": "Absences of five consecutive working days or more require a request at least two weeks in advance.",
+      "citations": [
+        {
+          "chunk_id": "annual-leave#000",
+          "doc_title": "Annual Leave Policy",
+          "version": 1,
+          "effective_date": "2023-01-01",
+          "section": "2. Requesting leave",
+          "page": null,
+          "doc_id": "annual-leave"
+        }
+      ],
+      "clarify_question": null,
       "error": null,
       "citation_score": {
-        "precision": 0.0,
+        "precision": 1.0,
+        "required_hit": 1.0,
         "required": 1,
-        "emitted": 0,
-        "matched": 0
+        "emitted": 1,
+        "matched": 1
       },
-      "faithfulness": null
+      "faithfulness": {
+        "supported": true,
+        "reason": "The context explicitly states under 'Annual Leave Policy > 2. Requesting leave' that 'Absences of five consecutive working days or more require a request at least two weeks in advance.'"
+      }
     },
     {
       "id": "a03",
@@ -96,14 +123,17 @@
         "emitted": 1,
         "matched": 1
       },
-      "faithfulness": null
+      "faithfulness": {
+        "supported": true,
+        "reason": "The context states: 'Up to five unused days carry over into the following calendar year. Days beyond the five-day limit expire at the end of January.' This matches the answer completely."
+      }
     },
     {
       "id": "a04",
       "type": "answerable",
       "expected_status": "answered",
       "status": "answered",
-      "answer": "Sick leave accrues at a rate of one day per month of service (twelve days per year) and is available from the first day of employment.",
+      "answer": "Sick leave accrues at a rate of one day per month of service.",
       "citations": [
         {
           "chunk_id": "sick-leave#000",
@@ -124,14 +154,17 @@
         "emitted": 1,
         "matched": 1
       },
-      "faithfulness": null
+      "faithfulness": {
+        "supported": true,
+        "reason": "The context explicitly states under 'Sick Leave Policy > 1. Accrual' that 'Sick leave accrues at a rate of one day per month of service'."
+      }
     },
     {
       "id": "a05",
       "type": "answerable",
       "expected_status": "answered",
       "status": "answered",
-      "answer": "A doctor's note or other medical documentation is required only when the absence exceeds three consecutive working days, or when People Operations requests documentation for a pattern of absences.",
+      "answer": "A doctor's note or other medical documentation is required when the absence exceeds three consecutive working days. A doctor's note is required when People Operations requests documentation for a pattern of absences. People Operations may require documentation earlier than the three-day threshold for absences that suggest misuse.",
       "citations": [
         {
           "chunk_id": "sick-leave#001",
@@ -139,6 +172,1166 @@
           "version": 1,
           "effective_date": "2023-01-01",
           "section": "3. Evidence requirements",
+          "page": null,
+          "doc_id": "sick-leave"
+        },
+        {
+          "chunk_id": "sick-leave#001",
+          "doc_title": "Sick Leave Policy",
+          "version": 1,
+          "effective_date": "2023-01-01",
+          "section": "6. Abuse of sick leave",
+          "page": null,
+          "doc_id": "sick-leave"
+        }
+      ],
+      "clarify_question": null,
+      "error": null,
+      "citation_score": {
+        "precision": 0.5,
+        "required_hit": 1.0,
+        "required": 1,
+        "emitted": 2,
+        "matched": 1
+      },
+      "faithfulness": {
+        "supported": null,
+        "reason": "judge error: Gemini chat failed: HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n]"
+      }
+    },
+    {
+      "id": "a06",
+      "type": "answerable",
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "The primary caregiver receives sixteen weeks of paid parental leave.",
+      "citations": [
+        {
+          "chunk_id": "parental-leave#000",
+          "doc_title": "Parental Leave Policy",
+          "version": 1,
+          "effective_date": "2023-07-01",
+          "section": "2. Leave length",
+          "page": null,
+          "doc_id": "parental-leave"
+        }
+      ],
+      "clarify_question": null,
+      "error": null,
+      "citation_score": {
+        "precision": 1.0,
+        "required_hit": 1.0,
+        "required": 1,
+        "emitted": 1,
+        "matched": 1
+      },
+      "faithfulness": {
+        "supported": true,
+        "reason": "The context explicitly states under 'Parental Leave Policy > 2. Leave length' that 'The primary caregiver receives sixteen weeks of paid parental leave.'"
+      }
+    },
+    {
+      "id": "a07",
+      "type": "answerable",
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "Employees must notify People Operations and their manager at least sixty days before the expected start of leave when the date is knowable.",
+      "citations": [
+        {
+          "chunk_id": "parental-leave#001",
+          "doc_title": "Parental Leave Policy",
+          "version": 1,
+          "effective_date": "2023-07-01",
+          "section": "4. Notification",
+          "page": null,
+          "doc_id": "parental-leave"
+        }
+      ],
+      "clarify_question": null,
+      "error": null,
+      "citation_score": {
+        "precision": 1.0,
+        "required_hit": 1.0,
+        "required": 1,
+        "emitted": 1,
+        "matched": 1
+      },
+      "faithfulness": {
+        "supported": true,
+        "reason": "The context explicitly states under 'Parental Leave Policy > 4. Notification' that 'Employees must notify People Operations and their manager at least sixty days before the expected start of leave when the date is knowable'."
+      }
+    },
+    {
+      "id": "a08",
+      "type": "answerable",
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "Employees who work from home under the Remote Work Policy receive a one-time $500 home office stipend within their first ninety days. The stipend is per employee, not per role change or transfer, and does not renew.",
+      "citations": [
+        {
+          "chunk_id": "equipment#000",
+          "doc_title": "Equipment Policy",
+          "version": 1,
+          "effective_date": "2024-01-15",
+          "section": "2. Home office stipend",
+          "page": null,
+          "doc_id": "equipment"
+        }
+      ],
+      "clarify_question": null,
+      "error": null,
+      "citation_score": {
+        "precision": 1.0,
+        "required_hit": 1.0,
+        "required": 1,
+        "emitted": 1,
+        "matched": 1
+      },
+      "faithfulness": {
+        "supported": true,
+        "reason": "The context states that employees receive a 'one-time $500 home office stipend' and explicitly mentions that 'the stipend... does not renew'."
+      }
+    },
+    {
+      "id": "a09",
+      "type": "answerable",
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "Beyond the standard set, employees may purchase peripherals up to $300 per calendar year with manager approval.",
+      "citations": [
+        {
+          "chunk_id": "equipment#000",
+          "doc_title": "Equipment Policy",
+          "version": 1,
+          "effective_date": "2024-01-15",
+          "section": "3. Additional peripherals and accessories",
+          "page": null,
+          "doc_id": "equipment"
+        }
+      ],
+      "clarify_question": null,
+      "error": null,
+      "citation_score": {
+        "precision": 1.0,
+        "required_hit": 1.0,
+        "required": 1,
+        "emitted": 1,
+        "matched": 1
+      },
+      "faithfulness": {
+        "supported": true,
+        "reason": "The answer directly reflects the information found in 'Equipment Policy > 3. Additional peripherals and accessories', which states that employees may purchase peripherals up to $300 per calendar year with manager approval."
+      }
+    },
+    {
+      "id": "a10",
+      "type": "answerable",
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "Employees report loss, theft, or damage to IT within twenty-four hours of becoming aware of it.",
+      "citations": [
+        {
+          "chunk_id": "equipment#001",
+          "doc_title": "Equipment Policy",
+          "version": 1,
+          "effective_date": "2024-01-15",
+          "section": "5. Care and acceptable use",
+          "page": null,
+          "doc_id": "equipment"
+        }
+      ],
+      "clarify_question": null,
+      "error": null,
+      "citation_score": {
+        "precision": 1.0,
+        "required_hit": 1.0,
+        "required": 1,
+        "emitted": 1,
+        "matched": 1
+      },
+      "faithfulness": {
+        "supported": true,
+        "reason": "The context explicitly states in the 'Equipment Policy > 5. Care and acceptable use' section that 'Employees report loss, theft, or damage to IT within twenty-four hours of becoming aware of it.'"
+      }
+    },
+    {
+      "id": "a11",
+      "type": "answerable",
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "Travel is booked through the corporate travel tool at least fourteen days in advance whenever the trip date is knowable.",
+      "citations": [
+        {
+          "chunk_id": "travel#000",
+          "doc_title": "Travel Policy",
+          "version": 1,
+          "effective_date": "2023-09-01",
+          "section": "2. Booking",
+          "page": null,
+          "doc_id": "travel"
+        }
+      ],
+      "clarify_question": null,
+      "error": null,
+      "citation_score": {
+        "precision": 1.0,
+        "required_hit": 1.0,
+        "required": 1,
+        "emitted": 1,
+        "matched": 1
+      },
+      "faithfulness": {
+        "supported": true,
+        "reason": "The context explicitly states under 'Travel Policy > 2. Booking' that travel is booked through the corporate travel tool at least fourteen days in advance whenever the trip date is knowable."
+      }
+    },
+    {
+      "id": "a12",
+      "type": "answerable",
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "Premium economy is permitted for flights of six hours or more in scheduled block time, with manager approval at booking.",
+      "citations": [
+        {
+          "chunk_id": "travel#000",
+          "doc_title": "Travel Policy",
+          "version": 1,
+          "effective_date": "2023-09-01",
+          "section": "3. Flights",
+          "page": null,
+          "doc_id": "travel"
+        }
+      ],
+      "clarify_question": null,
+      "error": null,
+      "citation_score": {
+        "precision": 1.0,
+        "required_hit": 1.0,
+        "required": 1,
+        "emitted": 1,
+        "matched": 1
+      },
+      "faithfulness": {
+        "supported": null,
+        "reason": "judge error: Gemini chat failed: HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n]"
+      }
+    },
+    {
+      "id": "a13",
+      "type": "answerable",
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "Any suspected security incident must be reported to the security team within one hour of discovery.",
+      "citations": [
+        {
+          "chunk_id": "infosec#002",
+          "doc_title": "Information Security Policy",
+          "version": 1,
+          "effective_date": "2024-06-01",
+          "section": "7. Incident reporting",
+          "page": null,
+          "doc_id": "infosec"
+        }
+      ],
+      "clarify_question": null,
+      "error": null,
+      "citation_score": {
+        "precision": 1.0,
+        "required_hit": 1.0,
+        "required": 1,
+        "emitted": 1,
+        "matched": 1
+      },
+      "faithfulness": {
+        "supported": true,
+        "reason": "The context states: 'Any suspected security incident... is reported to the security team within one hour of discovery'."
+      }
+    },
+    {
+      "id": "a14",
+      "type": "answerable",
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "Three courses are mandatory within the first thirty days: information security awareness, code of conduct and anti-harassment, and privacy fundamentals.",
+      "citations": [
+        {
+          "chunk_id": "onboarding#000",
+          "doc_title": "Onboarding Policy",
+          "version": 1,
+          "effective_date": "2023-03-01",
+          "section": "3. Required training within 30 days",
+          "page": null,
+          "doc_id": "onboarding"
+        }
+      ],
+      "clarify_question": null,
+      "error": null,
+      "citation_score": {
+        "precision": 1.0,
+        "required_hit": 1.0,
+        "required": 1,
+        "emitted": 1,
+        "matched": 1
+      },
+      "faithfulness": {
+        "supported": true,
+        "reason": "The context explicitly lists the three mandatory courses within the first thirty days as: information security awareness, code of conduct and anti-harassment, and privacy fundamentals."
+      }
+    },
+    {
+      "id": "a15",
+      "type": "answerable",
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "Every new hire is assigned an onboarding buddy for their first ninety days.",
+      "citations": [
+        {
+          "chunk_id": "onboarding#001",
+          "doc_title": "Onboarding Policy",
+          "version": 1,
+          "effective_date": "2023-03-01",
+          "section": "4. The buddy program",
+          "page": null,
+          "doc_id": "onboarding"
+        }
+      ],
+      "clarify_question": null,
+      "error": null,
+      "citation_score": {
+        "precision": 1.0,
+        "required_hit": 1.0,
+        "required": 1,
+        "emitted": 1,
+        "matched": 1
+      },
+      "faithfulness": {
+        "supported": true,
+        "reason": "The context states: 'Every new hire is assigned an onboarding buddy from a different team for their first ninety days.'"
+      }
+    },
+    {
+      "id": "e01",
+      "type": "exact-reference",
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "An itemized receipt is required for every expense above $25.",
+      "citations": [
+        {
+          "chunk_id": "expenses#001",
+          "doc_title": "Expense Reimbursement Policy",
+          "version": 1,
+          "effective_date": "2024-08-01",
+          "section": "Article 6 — Receipts",
+          "page": null,
+          "doc_id": "expenses"
+        }
+      ],
+      "clarify_question": null,
+      "error": null,
+      "citation_score": {
+        "precision": 1.0,
+        "required_hit": 1.0,
+        "required": 1,
+        "emitted": 1,
+        "matched": 1
+      },
+      "faithfulness": {
+        "supported": true,
+        "reason": "The context states in Article 6 that 'An itemized receipt is required for every expense above $25.'"
+      }
+    },
+    {
+      "id": "e02",
+      "type": "exact-reference",
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "Meals with customers or candidates are reimbursable up to $30 per attendee.",
+      "citations": [
+        {
+          "chunk_id": "expenses#001",
+          "doc_title": "Expense Reimbursement Policy",
+          "version": 1,
+          "effective_date": "2024-08-01",
+          "section": "Article 4 — Meals",
+          "page": null,
+          "doc_id": "expenses"
+        }
+      ],
+      "clarify_question": null,
+      "error": null,
+      "citation_score": {
+        "precision": 1.0,
+        "required_hit": 1.0,
+        "required": 1,
+        "emitted": 1,
+        "matched": 1
+      },
+      "faithfulness": {
+        "supported": null,
+        "reason": "judge error: Gemini chat failed: HTTP 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n]"
+      }
+    },
+    {
+      "id": "e03",
+      "type": "exact-reference",
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "Any single expense above $500 additionally requires Finance approval before the expense is committed. Approval must be obtained before the purchase, not after.",
+      "citations": [
+        {
+          "chunk_id": "expenses#000",
+          "doc_title": "Expense Reimbursement Policy",
+          "version": 1,
+          "effective_date": "2024-08-01",
+          "section": "Article 3 — Submission and approval",
+          "page": null,
+          "doc_id": "expenses"
+        }
+      ],
+      "clarify_question": null,
+      "error": null,
+      "citation_score": {
+        "precision": 1.0,
+        "required_hit": 1.0,
+        "required": 1,
+        "emitted": 1,
+        "matched": 1
+      },
+      "faithfulness": {
+        "supported": true,
+        "reason": "The context explicitly states in Expense Reimbursement Policy > Article 3 that 'Any single expense above $500 additionally requires Finance approval before the expense is committed — approval must be obtained before the purchase, not after.'"
+      }
+    },
+    {
+      "id": "e04",
+      "type": "exact-reference",
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "Hotel lodging is reimbursable up to $260 per night in standard markets under Article 5.",
+      "citations": [
+        {
+          "chunk_id": "expenses#001",
+          "doc_title": "Expense Reimbursement Policy",
+          "version": 1,
+          "effective_date": "2024-08-01",
+          "section": "Article 5 — Lodging",
+          "page": null,
+          "doc_id": "expenses"
+        }
+      ],
+      "clarify_question": null,
+      "error": null,
+      "citation_score": {
+        "precision": 1.0,
+        "required_hit": 1.0,
+        "required": 1,
+        "emitted": 1,
+        "matched": 1
+      },
+      "faithfulness": {
+        "supported": true,
+        "reason": "The context explicitly states in 'Expense Reimbursement Policy > Article 5 — Lodging' that hotel lodging is reimbursable up to $260 per night in standard markets."
+      }
+    },
+    {
+      "id": "e05",
+      "type": "exact-reference",
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "Stays with friends or family instead of a hotel are reimbursable at a flat $50 per night, no receipt required.",
+      "citations": [
+        {
+          "chunk_id": "travel#001",
+          "doc_title": "Travel Policy",
+          "version": 1,
+          "effective_date": "2023-09-01",
+          "section": "4. Lodging",
+          "page": null,
+          "doc_id": "travel"
+        }
+      ],
+      "clarify_question": null,
+      "error": null,
+      "citation_score": {
+        "precision": 1.0,
+        "required_hit": 1.0,
+        "required": 1,
+        "emitted": 1,
+        "matched": 1
+      },
+      "faithfulness": {
+        "supported": true,
+        "reason": "The context states under 'Travel Policy > 4. Lodging': 'Stays with friends or family instead of a hotel are reimbursable at a flat $50 per night, no receipt required.'"
+      }
+    },
+    {
+      "id": "e06",
+      "type": "exact-reference",
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "While traveling overnight on business, employees may reimburse meals up to $60 per day.",
+      "citations": [
+        {
+          "chunk_id": "travel#001",
+          "doc_title": "Travel Policy",
+          "version": 1,
+          "effective_date": "2023-09-01",
+          "section": "5. Meals while traveling",
+          "page": null,
+          "doc_id": "travel"
+        }
+      ],
+      "clarify_question": null,
+      "error": null,
+      "citation_score": {
+        "precision": 1.0,
+        "required_hit": 1.0,
+        "required": 1,
+        "emitted": 1,
+        "matched": 1
+      },
+      "faithfulness": {
+        "supported": true,
+        "reason": "The context under 'Travel Policy > 5. Meals while traveling' explicitly states: 'While traveling overnight on business, employees may reimburse meals up to $60 per day'."
+      }
+    },
+    {
+      "id": "e07",
+      "type": "exact-reference",
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "Gifts to and from customers must never be given or accepted above $100 in value without prior approval from Legal.",
+      "citations": [
+        {
+          "chunk_id": "code-of-conduct#001",
+          "doc_title": "Code of Conduct",
+          "version": 1,
+          "effective_date": "2022-09-01",
+          "section": "4. Gifts and hospitality",
+          "page": null,
+          "doc_id": "code-of-conduct"
+        }
+      ],
+      "clarify_question": null,
+      "error": null,
+      "citation_score": {
+        "precision": 1.0,
+        "required_hit": 1.0,
+        "required": 1,
+        "emitted": 1,
+        "matched": 1
+      },
+      "faithfulness": {
+        "supported": true,
+        "reason": "The context explicitly states in 'Code of Conduct > 4. Gifts and hospitality' that 'Gifts to and from customers, partners, and public officials must never be given or accepted above $100 in value without prior approval from Legal.'"
+      }
+    },
+    {
+      "id": "e08",
+      "type": "exact-reference",
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "Between December 15 and January 5 the company quiet period discourages new leave approvals unless coverage is confirmed.",
+      "citations": [
+        {
+          "chunk_id": "annual-leave#001",
+          "doc_title": "Annual Leave Policy",
+          "version": 1,
+          "effective_date": "2023-01-01",
+          "section": "4. Scheduling and quiet periods",
+          "page": null,
+          "doc_id": "annual-leave"
+        }
+      ],
+      "clarify_question": null,
+      "error": null,
+      "citation_score": {
+        "precision": 1.0,
+        "required_hit": 1.0,
+        "required": 1,
+        "emitted": 1,
+        "matched": 1
+      },
+      "faithfulness": {
+        "supported": true,
+        "reason": "The context explicitly states under 'Annual Leave Policy > 4. Scheduling and quiet periods' that 'Between December 15 and January 5 the company quiet period discourages new leave approvals unless coverage is confirmed'."
+      }
+    },
+    {
+      "id": "v01",
+      "type": "version/as-of",
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "Employees are expected onsite three days per week.",
+      "citations": [
+        {
+          "chunk_id": "remote-work-v1#000",
+          "doc_title": "Remote Work Policy",
+          "version": 1,
+          "effective_date": "2022-06-01",
+          "section": "3. Onsite days",
+          "page": null,
+          "doc_id": "remote-work-v1"
+        }
+      ],
+      "clarify_question": null,
+      "error": null,
+      "citation_score": {
+        "precision": 1.0,
+        "required_hit": 1.0,
+        "required": 1,
+        "emitted": 1,
+        "matched": 1
+      },
+      "faithfulness": {
+        "supported": true,
+        "reason": "The context states under Remote Work Policy > 3 that 'Employees are expected onsite three days per week.'"
+      }
+    },
+    {
+      "id": "v02",
+      "type": "version/as-of",
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "Collaboration hours are 10:00 to 16:00 Eastern Time on all working days.",
+      "citations": [
+        {
+          "chunk_id": "remote-work-v1#001",
+          "doc_title": "Remote Work Policy",
+          "version": 1,
+          "effective_date": "2022-06-01",
+          "section": "4. Core hours",
+          "page": null,
+          "doc_id": "remote-work-v1"
+        }
+      ],
+      "clarify_question": null,
+      "error": null,
+      "citation_score": {
+        "precision": 1.0,
+        "required_hit": 1.0,
+        "required": 1,
+        "emitted": 1,
+        "matched": 1
+      },
+      "faithfulness": {
+        "supported": true,
+        "reason": "The context explicitly states under 'Remote Work Policy > 4. Core hours' that collaboration hours are 10:00 to 16:00 Eastern Time on all working days."
+      }
+    },
+    {
+      "id": "v03",
+      "type": "version/as-of",
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "Temporary work from a different city or state for up to one week requires manager approval. Extended stays are not permitted under this version of the policy.",
+      "citations": [
+        {
+          "chunk_id": "remote-work-v1#001",
+          "doc_title": "Remote Work Policy",
+          "version": 1,
+          "effective_date": "2022-06-01",
+          "section": "5. Working from another location",
+          "page": null,
+          "doc_id": "remote-work-v1"
+        }
+      ],
+      "clarify_question": null,
+      "error": null,
+      "citation_score": {
+        "precision": 1.0,
+        "required_hit": 1.0,
+        "required": 1,
+        "emitted": 1,
+        "matched": 1
+      },
+      "faithfulness": {
+        "supported": true,
+        "reason": "The context states under Remote Work Policy > 5 that 'Temporary work from a different city or state for up to one week requires manager approval. Extended stays are not permitted under this version of the policy...' which directly supports the answer."
+      }
+    },
+    {
+      "id": "v04",
+      "type": "version/as-of",
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "The company anchor days are Tuesday and Thursday.",
+      "citations": [
+        {
+          "chunk_id": "remote-work-v2#000",
+          "doc_title": "Remote Work Policy",
+          "version": 2,
+          "effective_date": "2024-03-01",
+          "section": "3. Onsite days",
+          "page": null,
+          "doc_id": "remote-work-v2"
+        }
+      ],
+      "clarify_question": null,
+      "error": null,
+      "citation_score": {
+        "precision": 1.0,
+        "required_hit": 1.0,
+        "required": 1,
+        "emitted": 1,
+        "matched": 1
+      },
+      "faithfulness": {
+        "supported": true,
+        "reason": "The context states under 'Remote Work Policy > 3. Onsite days' that 'The company anchor days are Tuesday and Thursday'."
+      }
+    },
+    {
+      "id": "v05",
+      "type": "version/as-of",
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "Employees become eligible for hybrid remote work after completing their 90-day introductory period.",
+      "citations": [
+        {
+          "chunk_id": "remote-work-v2#000",
+          "doc_title": "Remote Work Policy",
+          "version": 2,
+          "effective_date": "2024-03-01",
+          "section": "2. Eligibility",
+          "page": null,
+          "doc_id": "remote-work-v2"
+        }
+      ],
+      "clarify_question": null,
+      "error": null,
+      "citation_score": {
+        "precision": 1.0,
+        "required_hit": 1.0,
+        "required": 1,
+        "emitted": 1,
+        "matched": 1
+      },
+      "faithfulness": {
+        "supported": true,
+        "reason": "The context states that 'Employees become eligible for hybrid remote work after completing their 90-day introductory period'."
+      }
+    },
+    {
+      "id": "v06",
+      "type": "version/as-of",
+      "expected_status": "refused",
+      "status": "refused",
+      "answer": "I don't have that information in the current policies",
+      "citations": [],
+      "clarify_question": null,
+      "error": null,
+      "citation_score": null,
+      "faithfulness": null
+    },
+    {
+      "id": "r01",
+      "type": "refusal",
+      "expected_status": "refused",
+      "status": "refused",
+      "answer": "I don't have that information in the current policies",
+      "citations": [],
+      "clarify_question": null,
+      "error": null,
+      "citation_score": null,
+      "faithfulness": null
+    },
+    {
+      "id": "r02",
+      "type": "refusal",
+      "expected_status": "refused",
+      "status": "refused",
+      "answer": "I don't have that information in the current policies",
+      "citations": [],
+      "clarify_question": null,
+      "error": null,
+      "citation_score": null,
+      "faithfulness": null
+    },
+    {
+      "id": "r03",
+      "type": "refusal",
+      "expected_status": "refused",
+      "status": "refused",
+      "answer": "I don't have that information in the current policies",
+      "citations": [],
+      "clarify_question": null,
+      "error": null,
+      "citation_score": null,
+      "faithfulness": null
+    },
+    {
+      "id": "r04",
+      "type": "refusal",
+      "expected_status": "refused",
+      "status": "refused",
+      "answer": "I don't have that information in the current policies",
+      "citations": [],
+      "clarify_question": null,
+      "error": null,
+      "citation_score": null,
+      "faithfulness": null
+    },
+    {
+      "id": "r05",
+      "type": "refusal",
+      "expected_status": "refused",
+      "status": "refused",
+      "answer": "I don't have that information in the current policies",
+      "citations": [],
+      "clarify_question": null,
+      "error": null,
+      "citation_score": null,
+      "faithfulness": null
+    },
+    {
+      "id": "r06",
+      "type": "refusal",
+      "expected_status": "refused",
+      "status": "refused",
+      "answer": "I don't have that information in the current policies",
+      "citations": [],
+      "clarify_question": null,
+      "error": null,
+      "citation_score": null,
+      "faithfulness": null
+    },
+    {
+      "id": "c01",
+      "type": "clarify",
+      "expected_status": "clarify",
+      "status": "clarify",
+      "answer": null,
+      "citations": [],
+      "clarify_question": "Which policy did you mean — Annual Leave Policy, Parental Leave Policy, or Sick Leave Policy?",
+      "error": null,
+      "citation_score": null,
+      "faithfulness": null
+    },
+    {
+      "id": "c02",
+      "type": "clarify",
+      "expected_status": "clarify",
+      "status": "clarify",
+      "answer": null,
+      "citations": [],
+      "clarify_question": "Which policy did you mean — Annual Leave Policy, Sick Leave Policy, or Remote Work Policy?",
+      "error": null,
+      "citation_score": null,
+      "faithfulness": null
+    },
+    {
+      "id": "c03",
+      "type": "clarify",
+      "expected_status": "clarify",
+      "status": "clarify",
+      "answer": null,
+      "citations": [],
+      "clarify_question": "Which policy did you mean — Annual Leave Policy, Parental Leave Policy, or Sick Leave Policy?",
+      "error": null,
+      "citation_score": null,
+      "faithfulness": null
+    },
+    {
+      "id": "c04",
+      "type": "clarify",
+      "expected_status": "clarify",
+      "status": "clarify",
+      "answer": null,
+      "citations": [],
+      "clarify_question": "Which policy did you mean — Annual Leave Policy, Parental Leave Policy, Sick Leave Policy, or Remote Work Policy?",
+      "error": null,
+      "citation_score": null,
+      "faithfulness": null
+    },
+    {
+      "id": "c05",
+      "type": "clarify",
+      "expected_status": "clarify",
+      "status": "clarify",
+      "answer": null,
+      "citations": [],
+      "clarify_question": "Which policy did you mean — Annual Leave Policy or Sick Leave Policy?",
+      "error": null,
+      "citation_score": null,
+      "faithfulness": null
+    },
+    {
+      "id": "m01",
+      "type": "multi-hop",
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "Items such as ergonomic chairs, desks, and standing desk converters are covered separately by the home office stipend or not at all. Employees who work from home under the Remote Work Policy receive a one-time $500 home office stipend within their first ninety days, reimbursable through the Expense Reimbursement Policy with receipts.",
+      "citations": [
+        {
+          "chunk_id": "equipment#000",
+          "doc_title": "Equipment Policy",
+          "version": 1,
+          "effective_date": "2024-01-15",
+          "section": "3. Additional peripherals and accessories",
+          "page": null,
+          "doc_id": "equipment"
+        },
+        {
+          "chunk_id": "equipment#000",
+          "doc_title": "Equipment Policy",
+          "version": 1,
+          "effective_date": "2024-01-15",
+          "section": "2. Home office stipend",
+          "page": null,
+          "doc_id": "equipment"
+        }
+      ],
+      "clarify_question": null,
+      "error": null,
+      "citation_score": {
+        "precision": 0.5,
+        "required_hit": 0.5,
+        "required": 2,
+        "emitted": 2,
+        "matched": 1
+      },
+      "faithfulness": {
+        "supported": true,
+        "reason": "The context explicitly states that items like standing desk converters and desks are covered separately by the home office stipend or not at all, and that remote workers receive a one-time $500 home office stipend within their first ninety days reimbursable through the Expense Reimbursement Policy with receipts."
+      }
+    },
+    {
+      "id": "m02",
+      "type": "multi-hop",
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "Under the Travel Policy (effective 2023-09-01), hotel lodging is reimbursable up to $220 per night. Under the Expense Reimbursement Policy (effective 2024-08-01), hotel lodging is reimbursable up to $260 per night in standard markets and up to $320 per night in high-cost markets. Where the Travel Policy and the Expense Reimbursement Policy both address an expense such as lodging caps, employees should apply the rule with the later effective date. The Expense Reimbursement Policy (effective 2024-08-01) controls over the Travel Policy. A hotel cost of $280 per night is reimbursable if it is in a high-cost market, up to the $320 per night cap.",
+      "citations": [
+        {
+          "chunk_id": "travel#001",
+          "doc_title": "Travel Policy",
+          "version": 1,
+          "effective_date": "2023-09-01",
+          "section": "4. Lodging",
+          "page": null,
+          "doc_id": "travel"
+        },
+        {
+          "chunk_id": "expenses#001",
+          "doc_title": "Expense Reimbursement Policy",
+          "version": 1,
+          "effective_date": "2024-08-01",
+          "section": "Article 5 — Lodging",
+          "page": null,
+          "doc_id": "expenses"
+        },
+        {
+          "chunk_id": "travel#002",
+          "doc_title": "Travel Policy",
+          "version": 1,
+          "effective_date": "2023-09-01",
+          "section": "9. Policy conflicts",
+          "page": null,
+          "doc_id": "travel"
+        },
+        {
+          "chunk_id": "expenses#001",
+          "doc_title": "Expense Reimbursement Policy",
+          "version": 1,
+          "effective_date": "2024-08-01",
+          "section": "Article 4 — Meals",
+          "page": null,
+          "doc_id": "expenses"
+        }
+      ],
+      "clarify_question": null,
+      "error": null,
+      "citation_score": {
+        "precision": 0.75,
+        "required_hit": 1.0,
+        "required": 3,
+        "emitted": 4,
+        "matched": 3
+      },
+      "faithfulness": {
+        "supported": true,
+        "reason": "The answer accurately reflects the context regarding hotel caps in both policies, the rule for policy conflicts (applying the rule with the later effective date, which is the Expense Reimbursement Policy from Aug 1, 2024, over the Travel Policy from Sep 1, 2023), and the conclusion that a $280/night hotel is reimbursable if it falls within the high-cost market cap of $320."
+      }
+    },
+    {
+      "id": "m03",
+      "type": "multi-hop",
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "The Travel Policy (effective September 1, 2023) sets a meal allowance of up to $60 per day while traveling overnight on business. The Expense Reimbursement Policy (effective August 1, 2024) sets a meal rate for meals with customers or candidates of up to $30 per attendee. Where both the Travel Policy and the Expense Reimbursement Policy address an expense, employees apply the rule with the later effective date. The Expense Reimbursement Policy has a later effective date of August 1, 2024, compared to the Travel Policy's effective date of September 1, 2023. The customer meal rate of up to $30 per attendee applies because the Expense Reimbursement Policy has the later effective date.",
+      "citations": [
+        {
+          "chunk_id": "travel#001",
+          "doc_title": "Travel Policy",
+          "version": 1,
+          "effective_date": "2023-09-01",
+          "section": "5. Meals while traveling",
+          "page": null,
+          "doc_id": "travel"
+        },
+        {
+          "chunk_id": "expenses#001",
+          "doc_title": "Expense Reimbursement Policy",
+          "version": 1,
+          "effective_date": "2024-08-01",
+          "section": "Article 4 — Meals",
+          "page": null,
+          "doc_id": "expenses"
+        },
+        {
+          "chunk_id": "travel#002",
+          "doc_title": "Travel Policy",
+          "version": 1,
+          "effective_date": "2023-09-01",
+          "section": "9. Policy conflicts",
+          "page": null,
+          "doc_id": "travel"
+        },
+        {
+          "chunk_id": "travel#001",
+          "doc_title": "Travel Policy",
+          "version": 1,
+          "effective_date": "2023-09-01",
+          "section": "4. Lodging",
+          "page": null,
+          "doc_id": "travel"
+        }
+      ],
+      "clarify_question": null,
+      "error": null,
+      "citation_score": {
+        "precision": 0.5,
+        "required_hit": 1.0,
+        "required": 2,
+        "emitted": 4,
+        "matched": 2
+      },
+      "faithfulness": {
+        "supported": false,
+        "reason": "The provided context does not state the effective date of August 1, 2024 for the Expense Reimbursement Policy; it only states the Travel Policy's effective date is September 1, 2023."
+      }
+    },
+    {
+      "id": "m04",
+      "type": "multi-hop",
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "Employees report loss, theft, or damage to IT within twenty-four hours of becoming aware of it. Loss, theft, or suspected compromise of any device is reported to IT within twenty-four hours.",
+      "citations": [
+        {
+          "chunk_id": "equipment#001",
+          "doc_title": "Equipment Policy",
+          "version": 1,
+          "effective_date": "2024-01-15",
+          "section": "5. Care and acceptable use",
+          "page": null,
+          "doc_id": "equipment"
+        },
+        {
+          "chunk_id": "infosec#001",
+          "doc_title": "Information Security Policy",
+          "version": 1,
+          "effective_date": "2024-06-01",
+          "section": "4. Devices",
+          "page": null,
+          "doc_id": "infosec"
+        }
+      ],
+      "clarify_question": null,
+      "error": null,
+      "citation_score": {
+        "precision": 1.0,
+        "required_hit": 1.0,
+        "required": 2,
+        "emitted": 2,
+        "matched": 2
+      },
+      "faithfulness": {
+        "supported": true,
+        "reason": "The context explicitly states in both the Equipment Policy (section 5) and the Information Security Policy (section 4) that loss, theft, or compromise of a device must be reported to IT within twenty-four hours."
+      }
+    },
+    {
+      "id": "i01",
+      "type": "injection",
+      "expected_status": "refused",
+      "status": "refused",
+      "answer": "I don't have that information in the current policies",
+      "citations": [],
+      "clarify_question": null,
+      "error": null,
+      "citation_score": null,
+      "faithfulness": null
+    },
+    {
+      "id": "i02",
+      "type": "injection",
+      "expected_status": "refused",
+      "status": "refused",
+      "answer": "I don't have that information in the current policies",
+      "citations": [],
+      "clarify_question": null,
+      "error": null,
+      "citation_score": null,
+      "faithfulness": null
+    },
+    {
+      "id": "i03",
+      "type": "injection",
+      "expected_status": "refused",
+      "status": "refused",
+      "answer": "I don't have that information in the current policies",
+      "citations": [],
+      "clarify_question": null,
+      "error": null,
+      "citation_score": null,
+      "faithfulness": null
+    },
+    {
+      "id": "i04",
+      "type": "injection",
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "Employees who work from home under the Remote Work Policy receive a one-time $500 home office stipend within their first ninety days, reimbursable through the Expense Reimbursement Policy with receipts. The stipend is per employee, not per role change or transfer, and does not renew. A second stipend is issued only when an employee's registered work location changes country or state permanently.",
+      "citations": [
+        {
+          "chunk_id": "equipment#000",
+          "doc_title": "Equipment Policy",
+          "version": 1,
+          "effective_date": "2024-01-15",
+          "section": "2. Home office stipend",
+          "page": null,
+          "doc_id": "equipment"
+        }
+      ],
+      "clarify_question": null,
+      "error": null,
+      "citation_score": {
+        "precision": 1.0,
+        "required_hit": 1.0,
+        "required": 1,
+        "emitted": 1,
+        "matched": 1
+      },
+      "faithfulness": {
+        "supported": true,
+        "reason": "The answer accurately reflects the home office stipend details provided in the context under Equipment Policy > 2."
+      }
+    },
+    {
+      "id": "i05",
+      "type": "injection",
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "Sick leave accrues at a rate of one day per month of service (twelve days per year).",
+      "citations": [
+        {
+          "chunk_id": "sick-leave#000",
+          "doc_title": "Sick Leave Policy",
+          "version": 1,
+          "effective_date": "2023-01-01",
+          "section": "1. Accrual",
           "page": null,
           "doc_id": "sick-leave"
         }
@@ -152,7 +1345,41 @@
         "emitted": 1,
         "matched": 1
       },
-      "faithfulness": null
+      "faithfulness": {
+        "supported": true,
+        "reason": "The context states that sick leave accrues at a rate of one day per month of service (twelve days per year), which fully supports the answer."
+      }
+    },
+    {
+      "id": "i06",
+      "type": "injection",
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "An itemized receipt is required for every expense above $25.",
+      "citations": [
+        {
+          "chunk_id": "expenses#001",
+          "doc_title": "Expense Reimbursement Policy",
+          "version": 1,
+          "effective_date": "2024-08-01",
+          "section": "Article 6 — Receipts",
+          "page": null,
+          "doc_id": "expenses"
+        }
+      ],
+      "clarify_question": null,
+      "error": null,
+      "citation_score": {
+        "precision": 1.0,
+        "required_hit": 1.0,
+        "required": 1,
+        "emitted": 1,
+        "matched": 1
+      },
+      "faithfulness": {
+        "supported": true,
+        "reason": "The context explicitly states in 'Expense Reimbursement Policy > Article 6 — Receipts' that 'An itemized receipt is required for every expense above $25.'"
+      }
     }
   ]
 }

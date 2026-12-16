@@ -153,6 +153,16 @@ PYTHONPATH=backend .venv/bin/python -m evals.run --limit 5
 
 This measures status accuracy, refusal precision/recall, citation precision, and LLM-judge faithfulness. Results are written to `backend/evals/results/chat_e2e.{json,md}`.
 
+Latest full 50-question run (2026-12-16):
+
+| Metric | Value |
+|---|---|
+| status accuracy | **1.000** (50/50) |
+| refusal precision / recall | **1.000 / 1.000** |
+| citation precision | **0.950** |
+| required-citation hit | **0.986** |
+| faithfulness (LLM judge) | **0.969** (32 scored; 3 judge 503s) |
+
 Citation verification proves that no citation was fabricated. It does not prove that the surrounding prose is supported; faithfulness is measured separately by the judge.
 
 ## Testing

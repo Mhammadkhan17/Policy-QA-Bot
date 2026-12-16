@@ -59,6 +59,17 @@ def test_build_messages_includes_feedback() -> None:
     msgs = build_messages("q?", blocks, feedback="cite 9")
     assert "cite 9" in msgs[1]["content"]
     assert "Return JSON only" in msgs[1]["content"]
+    assert "Name a policy only when you cite a block from that policy" in msgs[0]["content"]
+
+
+def test_build_messages_makes_named_document_feedback_actionable() -> None:
+    blocks = build_context_blocks([_hit()])
+    msgs = build_messages(
+        "q?",
+        blocks,
+        feedback="claim mentions remote work policy but does not cite that document",
+    )
+    assert "remove the policy name" in msgs[1]["content"]
 
 
 def test_parse_claims_json_and_fence() -> None:
@@ -111,6 +122,22 @@ def test_verify_claims_requires_citation_for_named_document() -> None:
     result = verify_claims(claim, blocks)
     assert not result.ok
     assert "expense policy" in (result.failure or "").lower()
+
+
+def test_verify_claims_allows_named_policy_mentioned_in_cited_text() -> None:
+    blocks = build_context_blocks(
+        [
+            _policy_hit(
+                "equipment#002",
+                "equipment",
+                "Equipment Policy",
+                "2. Stipend",
+                "Employees under the Remote Work Policy receive a one-time 500 stipend.",
+            )
+        ]
+    )
+    claim = [{"text": "Employees under the Remote Work Policy receive a 500 stipend.", "cite": [1]}]
+    assert verify_claims(claim, blocks).ok
 
 
 def test_verify_claims_rejects_invented_number() -> None:

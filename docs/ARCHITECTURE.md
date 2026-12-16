@@ -74,7 +74,7 @@ Citation verification (code, no LLM):
 - **Question-scope filter.** Before generation, `select_context_blocks` trims context to the named policy unless the question compares policies; before verification, `select_claims` drops volunteered scope/conflict claims. Conflict questions keep every policy plus the conflict rule; single-policy questions keep only the named policy.
 - **Existence check.** Every cited index ∈ `1..k`.
 - **Number/date check.** Every number in a claim must appear in its cited text, the block header metadata (title/version/effective date), or the user's question (high-precision guard against "20 days" vs "15 days").
-- **Named-document coverage.** If a claim names a policy document, at least one cited block must come from that document.
+- **Named-document coverage.** If a claim names a policy document, that name must appear in the text of at least one cited block, so a claim cannot invent an uncited policy attribution.
 - **On failure:** regenerate once with the failure reason appended to the prompt; if it fails again, return the fixed refusal. Never ship an unverified answer.
 
 Honest limitation (state plainly in README): verifying citations proves no citation was *fabricated* — it does not prove the claim is *supported*. Support is measured offline as faithfulness via an LLM judge on the golden set.
